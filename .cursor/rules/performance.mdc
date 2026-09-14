@@ -1,0 +1,27 @@
+---
+description: Performance guidance without premature optimization
+globs: "**/*.{ts,tsx,jsx}"
+alwaysApply: false
+---
+
+# Performance
+
+- Avoid premature optimization.
+- Prevent unnecessary client-side JavaScript. Prefer Server Components when possible.
+- Optimize images and fonts appropriately (`next/image`, font loading).
+- Avoid unnecessary re-renders and duplicated requests.
+- Consider bundle size when introducing dependencies.
+- Do not sacrifice readability for tiny theoretical performance improvements.
+
+```tsx
+// ❌ BAD — client JS for static content
+"use client";
+export function Hero() {
+  return <h1>Exclusive</h1>;
+}
+
+// ✅ GOOD — Server Component by default
+export function Hero() {
+  return <h1>Exclusive</h1>;
+}
+```

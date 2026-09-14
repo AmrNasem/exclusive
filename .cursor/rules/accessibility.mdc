@@ -1,0 +1,27 @@
+---
+description: Accessibility defaults for UI and interactive elements
+globs: "**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# Accessibility
+
+- Build accessible interfaces by default.
+- Use semantic HTML before adding ARIA.
+- All interactive elements must be keyboard accessible.
+- Images should have meaningful alt text when appropriate. Decorative images can use empty alt.
+- Form controls should have associated labels.
+- Do not use clickable `<div>` elements when a button or link is appropriate.
+- Preserve visible focus states.
+- Consider color contrast and reduced-motion preferences.
+
+```tsx
+// ❌ BAD
+<div onClick={onSave}>Save</div>
+<input placeholder="Email" />
+
+// ✅ GOOD
+<button type="button" onClick={onSave}>Save</button>
+<label htmlFor="email">Email</label>
+<input id="email" type="email" autoComplete="email" />
+```

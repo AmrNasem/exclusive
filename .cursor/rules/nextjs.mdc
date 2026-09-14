@@ -1,0 +1,34 @@
+---
+description: Next.js App Router, Server Components, and routing conventions
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Next.js
+
+- Follow modern Next.js 16 App Router conventions.
+- Prefer Server Components by default.
+- Use `"use client"` only when client-side interactivity, browser APIs, or client-only hooks are required.
+- Keep Client Components as small and isolated as practical.
+- Prefer server-side data fetching. Do not move logic to the client unnecessarily.
+- Use Next.js built-in features when they provide a clear advantage.
+- Use `next/image` for images unless there is a specific reason not to.
+- Use `next/link` for internal navigation.
+- Use Next.js Metadata APIs for SEO.
+- Consider `loading`, `error`, and `not-found` states for routes where they are relevant.
+- Avoid unnecessary API routes when a Server Action or direct server-side operation is more appropriate.
+- Do not introduce Server Actions unless they provide a meaningful benefit for the feature.
+
+```tsx
+// ❌ BAD — client fetch for static/server data
+"use client";
+useEffect(() => {
+  fetch("/api/products").then(/* ... */);
+}, []);
+
+// ✅ GOOD — Server Component fetch
+export default async function ProductsPage() {
+  const products = await getProducts();
+  return <ProductList products={products} />;
+}
+```

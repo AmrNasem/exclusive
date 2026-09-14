@@ -1,0 +1,29 @@
+---
+description: Strict TypeScript typing, narrowing, and error handling
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript
+
+- Use TypeScript strictly and prefer strong typing.
+- Avoid `any` unless there is a genuinely unavoidable reason. Prefer `unknown` and narrow it.
+- Prefer explicit types for public APIs, component props, function parameters, and returned data.
+- Reuse existing types instead of duplicating them.
+- Prefer discriminated unions and type narrowing over unsafe assertions.
+- Avoid unnecessary `as` casts.
+- Never suppress TypeScript errors (`@ts-ignore`, `@ts-expect-error`) just to make the code compile.
+- Handle nullable and optional values explicitly.
+
+```typescript
+// ❌ BAD
+function getName(user: any) {
+  return (user as { name: string }).name;
+}
+
+// ✅ GOOD
+type User = { name: string };
+function getName(user: User | null): string | null {
+  return user?.name ?? null;
+}
+```

@@ -1,0 +1,27 @@
+---
+description: Readability, naming, comments, and cleanup standards
+alwaysApply: true
+---
+
+# Code Quality
+
+- Prefer readable code over clever one-liners.
+- Use descriptive names.
+- Avoid unnecessary comments. Comments should explain why, not what.
+- Remove dead code and unused imports introduced by your changes.
+- Do not leave debugging logs behind.
+- Do not add TODOs unless the task genuinely requires future work.
+- Keep functions reasonably focused.
+- Avoid duplicated business logic.
+
+```typescript
+// ❌ BAD
+const x = arr.filter((i) => i.s === "a").map((i) => i.n);
+console.log(x); // debug
+// TODO: fix later
+
+// ✅ GOOD
+const activeNames = users
+  .filter((user) => user.status === "active")
+  .map((user) => user.name);
+```

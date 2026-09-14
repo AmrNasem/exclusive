@@ -1,0 +1,26 @@
+---
+description: Data fetching, API boundaries, and client/server data safety
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Data Fetching & APIs
+
+- Validate external data at boundaries when appropriate. Do not assume API responses are always valid.
+- Handle loading, empty, error, and success states where relevant.
+- Keep API/data-access logic separate from presentation when the project architecture benefits from it.
+- Avoid fetching the same data repeatedly when caching or existing data can be reused.
+- Never expose secrets or private environment variables to the client.
+
+```typescript
+// ❌ BAD — trust the network and render immediately
+const product = await fetch(url).then((r) => r.json());
+return <h1>{product.title}</h1>;
+
+// ✅ GOOD — validate at the boundary
+const parsed = ProductSchema.safeParse(await response.json());
+if (!parsed.success) {
+  throw new Error("Invalid product payload");
+}
+return <h1>{parsed.data.title}</h1>;
+```

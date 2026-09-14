@@ -1,0 +1,21 @@
+---
+description: Secrets handling, untrusted input, and auth patterns
+alwaysApply: true
+---
+
+# Security
+
+- Never hardcode secrets, API keys, tokens, or credentials.
+- Never expose server-only environment variables to Client Components.
+- Treat user input and external data as untrusted.
+- Do not disable security mechanisms just to make a feature work.
+- Follow existing authentication and authorization patterns.
+
+```typescript
+// ❌ BAD
+const stripe = new Stripe("sk_live_...");
+const secret = process.env.DATABASE_URL; // passed into a Client Component
+
+// ✅ GOOD
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!); // server-only
+```

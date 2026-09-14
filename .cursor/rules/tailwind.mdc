@@ -1,0 +1,25 @@
+---
+description: Tailwind CSS usage aligned with the project design system
+globs: "**/*.{tsx,jsx,css}"
+alwaysApply: false
+---
+
+# Tailwind CSS
+
+- Use Tailwind consistently with the existing project.
+- Prefer utility classes over custom CSS when practical.
+- Reuse existing design tokens, variables, and utility patterns.
+- Avoid excessive arbitrary values such as `[17px]` when a Tailwind scale or project token fits.
+- Do not create custom CSS for something Tailwind already handles well.
+- Avoid extremely long unreadable `className` strings when extracting a component or using a helper would improve readability.
+- Keep responsive behavior intentional and mobile-friendly.
+- Follow the existing spacing, typography, radius, and color system.
+- Do not introduce new colors or spacing values without a reason.
+
+```tsx
+// ❌ BAD
+<div className="mt-[13px] text-[#4a4a4a] rounded-[5px]" />
+
+// ✅ GOOD — project scale / tokens
+<div className="mt-3 text-muted-foreground rounded-md" />
+```

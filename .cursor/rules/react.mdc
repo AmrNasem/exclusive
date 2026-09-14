@@ -1,0 +1,35 @@
+---
+description: React component, state, and hooks patterns
+globs: "**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# React
+
+- Prefer functional components and hooks.
+- Keep components focused on one responsibility.
+- Keep component APIs simple and predictable.
+- Avoid deeply nested component logic.
+- Avoid unnecessary state. Prefer derived values over duplicated state.
+- Do not use `useEffect` when rendering, event handlers, server-side logic, or derived state can express the behavior.
+- Avoid `useMemo`, `useCallback`, and `memo` unless there is a clear performance reason.
+
+```tsx
+// ❌ BAD — duplicated state + effect
+const [items, setItems] = useState(data);
+const [count, setCount] = useState(0);
+useEffect(() => setCount(items.length), [items]);
+
+// ✅ GOOD — derive from props/state
+function List({ items }: { items: Item[] }) {
+  const count = items.length;
+  return <p>{count} items</p>;
+}
+```
+
+# Components
+
+- Reuse existing UI components before creating new ones. Check for an equivalent first.
+- Extract a component when it has meaningful reuse or the current one is hard to understand.
+- Do not split every small JSX fragment into a component.
+- Keep components reasonably small, but prioritize clarity over arbitrary line limits.
