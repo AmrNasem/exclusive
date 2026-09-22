@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base surfaces */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Neutral / typography values extracted from the Figma Colors page */
+  --color-neutral-500: #202c46;
+  --color-text-primary: #202c46;
+  --color-text-secondary: #d37643;
+  --color-text-brand: #d37643;
+
+  /* Brand / button colors extracted directly from the Figma color guide */
+  --color-button-primary: #47b486;
+  --color-button-secondary: #db4444;
+  --color-button-hover: #e2b93b;
+  --color-button-hover-strong: #eb5757;
+
+  /* Success scale */
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-200: #a7f3d0;
+  --color-success-300: #6ee7b7;
+  --color-success-400: #34d399;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065f46;
+  --color-success-900: #064e3b;
+
+  /* Warning scale */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+
+  /* Error scale */
+  --color-error-50: #fff1f2;
+  --color-error-100: #ffe4e6;
+  --color-error-200: #fecdd3;
+  --color-error-300: #fda4af;
+  --color-error-400: #fb7185;
+  --color-error-500: #f43f5e;
+  --color-error-600: #e11d48;
+  --color-error-700: #be123c;
+  --color-error-800: #9f1239;
+  --color-error-900: #881337;
+
+  /* Layout and spacing values extracted from the Figma canvas metadata */
+  --layout-page-width: 1170px;
+  --layout-page-gutter: 135px;
+  --layout-header-height: 38px;
+  --layout-top-bar-height: 48px;
+  --layout-hero-width: 1308px;
+  --layout-hero-height: 344px;
+
+  /* Typography and shadow/radius values are not exposed in the readable Figma metadata and therefore remain intentionally unset to avoid inventing values. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --default-shadow: unset;
+  --radius-sm: unset;
+  --radius-md: unset;
+  --radius-lg: unset;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-foreground: var(--color-text-primary);
+  --color-primary: var(--color-button-primary);
+  --color-secondary: var(--color-button-secondary);
+  --color-success: var(--color-success-500);
+  --color-warning: var(--color-warning-500);
+  --color-error: var(--color-error-500);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }

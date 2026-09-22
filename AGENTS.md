@@ -1,9 +1,49 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Project Instructions
 
-# This is NOT the Next.js you know
+## Tech Stack
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+- Next.js
+- TypeScript
+- Tailwind CSS
+- App Router
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Design Source
 
-<!-- END:nextjs-agent-rules -->
+The Figma design is the source of truth for visual implementation.
+
+Use the Figma MCP to inspect the design before implementing UI.
+
+## Design Tokens
+
+- Extract existing colors, typography, spacing, radii, shadows, and other reusable design values from Figma.
+- Store reusable tokens in the project's global styling/token system.
+- Prefer existing tokens over hardcoded values.
+- Do not invent design values when the corresponding value exists in Figma.
+- Avoid arbitrary Tailwind values unless the Figma design requires a value that is not represented by an existing token.
+
+## Components
+
+- Build reusable components for repeated UI patterns.
+- Do not duplicate components when an existing component can be reused.
+- Keep components focused and maintainable.
+
+## Figma Implementation
+
+When implementing a Figma section:
+
+1. Inspect the relevant Figma nodes using Figma MCP.
+2. Identify dimensions, spacing, typography, colors, and responsive behavior.
+3. Reuse existing project tokens.
+4. Implement the component.
+5. Compare the implementation against the Figma design.
+6. Fix visual differences before moving to the next section.
+
+## Current Implementation Phase
+
+Start with:
+
+- Design token extraction
+- Header
+- Footer
+
+Do not implement unrelated sections unless explicitly requested.
