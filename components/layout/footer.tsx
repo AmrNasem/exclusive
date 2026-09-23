@@ -1,0 +1,146 @@
+import { Send } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import Facebook from "../icons/social/facebook";
+import Twitter from "../icons/social/twitter";
+import Instagram from "../icons/social/instagram";
+import LinkedIn from "../icons/social/linkedin";
+import dynamic from "next/dynamic";
+
+const footerColumns = [
+  {
+    title: "Support",
+    links: [
+      "111 Bijoy sarani, Dhaka, DH 1515, Bangladesh.",
+      "exclusive@gmail.com",
+      "+88015-88888-9999",
+    ],
+  },
+  {
+    title: "Account",
+    links: ["My Account", "Login / Register", "Cart", "Wishlist", "Shop"],
+  },
+  {
+    title: "Quick Link",
+    links: ["Privacy Policy", "Terms Of Use", "FAQ", "Contact"],
+  },
+];
+
+const socialLinks = [
+  { label: "Facebook", Value: dynamic(() => import("../icons/social/facebook")) },
+  { label: "Twitter", Value: dynamic(() => import("../icons/social/twitter")) },
+  { label: "Instagram", Value: dynamic(() => import("../icons/social/instagram")) },
+  { label: "LinkedIn", Value: dynamic(() => import("../icons/social/linkedin")) },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-primary text-footer-text">
+      <div className="px-4 pb-6 pt-16 sm:px-0">
+        <div className="space-y-10 container sm:grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4s pb-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]">
+          <div className="min-w-37.5">
+            <Link
+              href="/"
+              className="block mb-6 text-2xl font-bold tracking-[0.5px] text-footer-text font-inter"
+              aria-label="Exclusive home"
+            >
+              Exclusive
+            </Link>
+
+            <h3 className="text-xl mb-6 font-medium leading-7 text-footer-text">
+              Subscribe
+            </h3>
+            <p className="mb-4 font-normal leading-6 text-footer-text">
+              Get 10% off your first order
+            </p>
+
+            <div className="flex gap-1 px-3 overflow-hidden max-w-75 rounded-sm border border-footer-text bg-transparent">
+              <input
+                type="email"
+                aria-label="Email address"
+                placeholder="Enter your email"
+                className="placeholder:text-footer-text/40 w-full flex-1 bg-transparent px-2 py-4 text-white focus:outline-none"
+              />
+              <button
+                type="button"
+                className="pe-2 duration-200 bg-primary font-medium text-footer-text cursor-pointer"
+              >
+                <Send className="size-6 rotate-45" />
+              </button>
+            </div>
+          </div>
+
+          {footerColumns.map((column) => (
+            <div key={column.title} className="min-w-37.5">
+              <h3 className="mb-6 text-lg font-medium leading-7 text-white">
+                {column.title}
+              </h3>
+              <ul className="space-y-4">
+                {column.links.map((link) => (
+                  <li
+                    key={link}
+                    className="leading-6 text-[#fafafa]"
+                  >
+                    {link}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className="min-w-37.5">
+            <h3 className="mb-6 text-lg font-medium leading-7 text-footer-text">
+              Download App
+            </h3>
+            <p className="mb-4 text-xs leading-4.5 text-footer-text opacity-70">
+              Save $3 with App New User Only
+            </p>
+
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/footer/qrcode.png"
+                alt="QR Code"
+                width={80}
+                height={80}
+              />
+              <div className="space-y-2">
+                <Image
+                  src="/images/footer/google-play.png"
+                  alt="Google Play"
+                  width={110}
+                  height={40}
+                />
+                <Image
+                  src="/images/footer/app-store.png"
+                  alt="App Store"
+                  width={110}
+                  height={40}
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center gap-4">
+              {socialLinks.map(({ label, Value }) => (
+                <Link
+                  key={label}
+                  href="/"
+                  aria-label={label}
+                  className="flex size-6 items-center justify-center rounded-full font-bold text-white transition-opacity hover:opacity-80"
+                >
+                  <Value />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-4">
+          <div className="container flex items-center justify-center gap-2 text-center text-[16px] text-white/30">
+            <span aria-hidden="true">&copy;</span>
+            <span>Copyright Rimel 2022. All right reserved</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
