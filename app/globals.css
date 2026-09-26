@@ -11,18 +11,24 @@
 
   --color-primary: #000000;
   --color-secondary: #db4444;
-  --color-footer-text: #FAFAFA;
-  
+  --color-footer-text: #fafafa;
+
   --color-neutral-500: #202c46;
   --color-text-primary: #202c46;
   --color-text-secondary: #d37643;
   --color-text-brand: #d37643;
 
   /* Brand / button colors extracted directly from the Figma color guide */
-  --color-button-primary: #47b486;
+  --color-button-primary: #000000;
   --color-button-secondary: #db4444;
+  --color-button-green: #10b981;
   --color-button-hover: #e2b93b;
   --color-button-hover-strong: #eb5757;
+
+  /* Product Card*/
+  --color-product-card-bg: #f5f5f5;
+  --color-star-active: #ffad33;
+  --color-star-inactive: #00000040;
 
   /* Success scale */
   --color-success-50: #ecfdf5;
@@ -87,7 +93,10 @@
   /* Force the container to always be centered */
   margin-inline: auto;
   /* Add default horizontal padding */
-  padding-inline: 1.5rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.25rem;
+  }
 }
 
 @theme inline {
@@ -97,6 +106,12 @@
   --color-foreground: var(--color-text-primary);
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
+  --color-product-card-bg: var(--color-product-card-bg);
+  --color-button-secondary: var(--color-button-secondary);
+  --color-button-primary: var(--color-button-primary);
+  --color-button-green: var(--color-button-green);
+  --color-star-active: var(--color-star-active);
+  --color-star-inactive: var(--color-star-inactive);
   --color-success: var(--color-success-500);
   --color-warning: var(--color-warning-500);
   --color-error: var(--color-error-500);

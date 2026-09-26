@@ -52,5 +52,10 @@
   "signUp": {
     "title": "Sign up",
     "description": "This locale-aware page is ready to hold translated content."
+  },
+  "product": {
+    "price": "Price",
+    "rating": "Rating",
+    "addToCart": "Add to Cart"
   }
 }

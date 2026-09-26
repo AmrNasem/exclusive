@@ -60,7 +60,7 @@ export async function SiteFooter() {
               className="block mb-6 text-2xl font-bold tracking-[0.5px] text-footer-text font-inter"
               aria-label={t("brandHome")}
             >
-              {t("brand")}
+              Exclusive
             </Link>
 
             <h3 className="text-xl mb-6 font-medium leading-7 text-footer-text">
@@ -81,7 +81,12 @@ export async function SiteFooter() {
                 type="button"
                 className="pe-2 duration-200 bg-primary font-medium text-footer-text cursor-pointer"
               >
-                <Send className={cn("size-6", locale === "ar" ? "-rotate-135" : "rotate-45")} />
+                <Send
+                  className={cn(
+                    "size-6",
+                    locale === "ar" ? "-rotate-135" : "rotate-45",
+                  )}
+                />
               </button>
             </div>
           </div>
@@ -131,7 +136,6 @@ export async function SiteFooter() {
                 />
               </div>
             </div>
-
             <div className="mt-6 flex items-center gap-4">
               {socialLinks.map(({ label, Value }) => (
                 <Link

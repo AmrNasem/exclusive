@@ -4,8 +4,8 @@ export default async function LocaleHomePage() {
   const t = await getTranslations("home");
 
   return (
-    <div className="mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-0">
-      <div className="rounded-[12px] border border-[#e5e5e5] bg-[#f5f5f5] p-8 text-center">
+    <div className="container py-12">
+      <div className="rounded-lg border border-[#e5e5e5] bg-[#f5f5f5] p-8 text-center">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#d37643]">
           {t("phase")}
         </p>

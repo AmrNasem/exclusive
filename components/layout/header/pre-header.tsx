@@ -23,7 +23,7 @@ function PreHeader() {
 
   return (
     <div className="bg-black text-white">
-      <div className="flex sh-12 py-1 min-h-12 container items-center justify-between gap-4 px-4 sm:px-5">
+      <div className="flex sh-12 py-1 min-h-12 container items-center justify-between gap-4">
         <div className="flex flex-1 items-center justify-center gap-2 text-center sm:gap-4">
           <p className="text-[12px] font-normal leading-5 text-white sm:text-[14px]">
             {t("promo")}
