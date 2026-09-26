@@ -1,0 +1,56 @@
+{
+  "common": {
+    "brand": "Exclusive",
+    "lang-switch": {
+      "en": "English",
+      "ar": "Arabic"
+    },
+    "brandHome": "Exclusive home",
+    "promo": "Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!",
+    "shopNow": "Shop Now",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "What are you looking for?",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "subscribe": "Subscribe",
+    "firstOrder": "Get 10% off your first order",
+    "emailAddress": "Email address",
+    "emailPlaceholder": "Enter your email",
+    "downloadApp": "Download App",
+    "appOffer": "Save $3 with App New User Only",
+    "support": "Support",
+    "account": "Account",
+    "quickLink": "Quick Link",
+    "myAccount": "My Account",
+    "loginRegister": "Login / Register",
+    "shop": "Shop",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms Of Use",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "copyright": "Copyright Rimel 2022. All right reserved"
+  },
+  "nav": {
+    "home": "Home",
+    "contact": "Contact",
+    "about": "About",
+    "signUp": "Sign Up"
+  },
+  "home": {
+    "phase": "Phase 1",
+    "title": "App shell ready",
+    "description": "Header and footer are now aligned with the shared storefront structure."
+  },
+  "about": {
+    "title": "About page",
+    "description": "This locale-aware page is ready to hold translated content."
+  },
+  "contact": {
+    "title": "Contact page",
+    "description": "This locale-aware page is ready to hold translated content."
+  },
+  "signUp": {
+    "title": "Sign up",
+    "description": "This locale-aware page is ready to hold translated content."
+  }
+}

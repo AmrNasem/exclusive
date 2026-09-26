@@ -1,31 +1,33 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  {
-    title: "Home",
-    href: "/",
-  },
-  {
-    title: "Contact",
-    href: "/contact",
-  },
-  {
-    title: "About",
-    href: "/about",
-  },
-  {
-    title: "Sign Up",
-    href: "/sign-up",
-  },
-];
+import Link from "next/link";
 
 function NavLinks() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
+
+  const navItems = [
+    {
+      title: t("home"),
+      href: "/",
+    },
+    {
+      title: t("contact"),
+      href: "/contact",
+    },
+    {
+      title: t("about"),
+      href: "/about",
+    },
+    {
+      title: t("signUp"),
+      href: "/sign-up",
+    },
+  ];
 
   return (
     <nav

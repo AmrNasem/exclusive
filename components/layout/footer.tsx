@@ -1,39 +1,55 @@
 import { Send } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import Facebook from "../icons/social/facebook";
-import Twitter from "../icons/social/twitter";
-import Instagram from "../icons/social/instagram";
-import LinkedIn from "../icons/social/linkedin";
 import dynamic from "next/dynamic";
-
-const footerColumns = [
-  {
-    title: "Support",
-    links: [
-      "111 Bijoy sarani, Dhaka, DH 1515, Bangladesh.",
-      "exclusive@gmail.com",
-      "+88015-88888-9999",
-    ],
-  },
-  {
-    title: "Account",
-    links: ["My Account", "Login / Register", "Cart", "Wishlist", "Shop"],
-  },
-  {
-    title: "Quick Link",
-    links: ["Privacy Policy", "Terms Of Use", "FAQ", "Contact"],
-  },
-];
+import { getLocale, getTranslations } from "next-intl/server";
+import { cn } from "@/lib/utils";
 
 const socialLinks = [
-  { label: "Facebook", Value: dynamic(() => import("../icons/social/facebook")) },
+  {
+    label: "Facebook",
+    Value: dynamic(() => import("../icons/social/facebook")),
+  },
   { label: "Twitter", Value: dynamic(() => import("../icons/social/twitter")) },
-  { label: "Instagram", Value: dynamic(() => import("../icons/social/instagram")) },
-  { label: "LinkedIn", Value: dynamic(() => import("../icons/social/linkedin")) },
+  {
+    label: "Instagram",
+    Value: dynamic(() => import("../icons/social/instagram")),
+  },
+  {
+    label: "LinkedIn",
+    Value: dynamic(() => import("../icons/social/linkedin")),
+  },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTranslations("common");
+  const locale = await getLocale();
+
+  const footerColumns = [
+    {
+      title: t("support"),
+      links: [
+        "111 Bijoy sarani, Dhaka, DH 1515, Bangladesh.",
+        "exclusive@gmail.com",
+        "+88015-88888-9999",
+      ],
+    },
+    {
+      title: t("account"),
+      links: [
+        t("myAccount"),
+        t("loginRegister"),
+        t("cart"),
+        t("wishlist"),
+        t("shop"),
+      ],
+    },
+    {
+      title: t("quickLink"),
+      links: [t("privacyPolicy"), t("termsOfUse"), t("faq"), t("contact")],
+    },
+  ];
+
   return (
     <footer className="bg-primary text-footer-text">
       <div className="px-4 pb-6 pt-16 sm:px-0">
@@ -42,30 +58,30 @@ export function SiteFooter() {
             <Link
               href="/"
               className="block mb-6 text-2xl font-bold tracking-[0.5px] text-footer-text font-inter"
-              aria-label="Exclusive home"
+              aria-label={t("brandHome")}
             >
-              Exclusive
+              {t("brand")}
             </Link>
 
             <h3 className="text-xl mb-6 font-medium leading-7 text-footer-text">
-              Subscribe
+              {t("subscribe")}
             </h3>
-            <p className="mb-4 font-normal leading-6 text-footer-text">
-              Get 10% off your first order
+            <p className="mb-4 font-normal leading-6 text-footer-text/70">
+              {t("firstOrder")}
             </p>
 
             <div className="flex gap-1 px-3 overflow-hidden max-w-75 rounded-sm border border-footer-text bg-transparent">
               <input
                 type="email"
-                aria-label="Email address"
-                placeholder="Enter your email"
+                aria-label={t("emailAddress")}
+                placeholder={t("emailPlaceholder")}
                 className="placeholder:text-footer-text/40 w-full flex-1 bg-transparent px-2 py-4 text-white focus:outline-none"
               />
               <button
                 type="button"
                 className="pe-2 duration-200 bg-primary font-medium text-footer-text cursor-pointer"
               >
-                <Send className="size-6 rotate-45" />
+                <Send className={cn("size-6", locale === "ar" ? "-rotate-135" : "rotate-45")} />
               </button>
             </div>
           </div>
@@ -77,10 +93,7 @@ export function SiteFooter() {
               </h3>
               <ul className="space-y-4">
                 {column.links.map((link) => (
-                  <li
-                    key={link}
-                    className="leading-6 text-[#fafafa]"
-                  >
+                  <li key={link} className="leading-6 text-[#fafafa]">
                     {link}
                   </li>
                 ))}
@@ -90,10 +103,10 @@ export function SiteFooter() {
 
           <div className="min-w-37.5">
             <h3 className="mb-6 text-lg font-medium leading-7 text-footer-text">
-              Download App
+              {t("downloadApp")}
             </h3>
             <p className="mb-4 text-xs leading-4.5 text-footer-text opacity-70">
-              Save $3 with App New User Only
+              {t("appOffer")}
             </p>
 
             <div className="flex items-center gap-3">
@@ -137,7 +150,7 @@ export function SiteFooter() {
         <div className="border-t border-white/10 pt-4">
           <div className="container flex items-center justify-center gap-2 text-center text-[16px] text-white/30">
             <span aria-hidden="true">&copy;</span>
-            <span>Copyright Rimel 2022. All right reserved</span>
+            <span>{t("copyright")}</span>
           </div>
         </div>
       </div>

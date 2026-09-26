@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Inter, Poppins } from "next/font/google";
-import { SiteFooter } from "@/components/layout/footer";
-import { SiteHeader } from "@/components/layout/header/header";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,22 +19,23 @@ export const metadata: Metadata = {
   description: "Multi-language e-commerce storefront shell",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = (await cookies()).get("NEXT_LOCALE")?.value ?? "en";
+  const isRTL = locale === "ar";
+
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={isRTL ? "rtl" : "ltr"}
       className={`${inter.variable} ${poppins.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full bg-white text-primary">
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </div>
+        <div className="flex min-h-screen flex-col">{children}</div>
       </body>
     </html>
   );
