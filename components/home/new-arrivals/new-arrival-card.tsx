@@ -56,8 +56,8 @@ export default async function NewArrivalCard({
       <Image
         src={product.image}
         alt={product[`title_${locale}`]}
-        width={640}
-        height={420}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
         className="absolute inset-0 h-full w-full object-contain opacity-85"
       />
     </article>

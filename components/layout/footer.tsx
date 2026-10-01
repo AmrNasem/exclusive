@@ -120,6 +120,7 @@ export async function SiteFooter() {
                 alt="QR Code"
                 width={80}
                 height={80}
+                className="w-20 h-auto"
               />
               <div className="space-y-2">
                 <Image
@@ -127,12 +128,14 @@ export async function SiteFooter() {
                   alt="Google Play"
                   width={110}
                   height={40}
+                  className="w-27.5 h-10"
                 />
                 <Image
                   src="/images/footer/app-store.png"
                   alt="App Store"
                   width={110}
                   height={40}
+                  className="w-27.5 h-10"
                 />
               </div>
             </div>

@@ -22,7 +22,7 @@ function HeroSlider({
   heroBanners: HeroBanner[];
   className?: string;
   ctaLabel: string;
-  }) {
+}) {
   const locale = useLocale();
   const [activeIndex, setActiveIndex] = useSlider({
     length: heroBanners.length,
@@ -35,10 +35,7 @@ function HeroSlider({
 
   return (
     <div
-      className={cn(
-        "relative flex-1 overflow-hidden rounded-md",
-        className,
-      )}
+      className={cn("relative flex-1 overflow-hidden rounded-md", className)}
     >
       <div className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] bg-primary p-4 sm:p-6 lg:p-8">
         <div className="space-y-5">
@@ -48,7 +45,8 @@ function HeroSlider({
                 src={activeBanner.logo}
                 alt="Brand logo"
                 width={40}
-                height={40}
+                height={49}
+                className="w-10 h-12.25"
               />
             ) : null}
             <p className="max-w-lg text-sm leading-6 text-product-card-bg md:text-base">
@@ -76,6 +74,7 @@ function HeroSlider({
               alt={activeBanner.productName}
               className="object-contain"
               fill
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
             />
           </div>
         ) : null}
