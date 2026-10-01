@@ -17,11 +17,12 @@
   --color-text-primary: #202c46;
   --color-text-secondary: #d37643;
   --color-text-brand: #d37643;
+  --color-grey-border: #e5e5e5;
 
   /* Brand / button colors extracted directly from the Figma color guide */
   --color-button-primary: #000000;
   --color-button-secondary: #db4444;
-  --color-button-green: #10b981;
+  --color-button-green: #00FF66;
   --color-button-hover: #e2b93b;
   --color-button-hover-strong: #eb5757;
 
@@ -107,6 +108,7 @@
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
   --color-product-card-bg: var(--color-product-card-bg);
+  --color-grey-border: var(--color-grey-border);
   --color-button-secondary: var(--color-button-secondary);
   --color-button-primary: var(--color-button-primary);
   --color-button-green: var(--color-button-green);

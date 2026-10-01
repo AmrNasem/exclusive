@@ -39,7 +39,61 @@
   "home": {
     "phase": "Phase 1",
     "title": "App shell ready",
-    "description": "Header and footer are now aligned with the shared storefront structure."
+    "description": "Header and footer are now aligned with the shared storefront structure.",
+    "heroTitle": "Up to 50% off on selected essentials",
+    "heroDescription": "Elevate your everyday essentials with premium picks designed for work, travel, and lifestyle.",
+    "shopNow": "Shop Now",
+    "browseCategory": {
+      "eyebrow": "Categories",
+      "title": "Browse By Category"
+    },
+    "flashSales": {
+      "eyebrow": "Today's",
+      "title": "Flash Sales",
+      "viewAll": "View All Products"
+    },
+    "viewAll": "View all",
+    "bestSelling": {
+      "eyebrow": "This Month",
+      "title": "Best Selling Products"
+    },
+    "banner": {
+      "badge": "Categories",
+      "title": "Enhance Your Music Experience",
+      "description": "Bring home crisp audio and performance that turns every session into a premium experience.",
+      "countdown": {
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds"
+      },
+      "cta": "Buy now!"
+    },
+    "exploreProducts": {
+      "eyebrow": "Our Products",
+      "title": "Explore Our Products",
+      "viewAll": "View All Products"
+    },
+    "newArrivals": {
+      "eyebrow": "Featured",
+      "title": "New Arrival",
+      "cta": "Shop Now"
+    },
+    "categories": "categories",
+    "pros": {
+      "fastDelivery": {
+        "title": "FREE AND FAST DELIVERY",
+        "description": "Free delivery for all orders over $140"
+      },
+      "customerService": {
+        "title": "24/7 CUSTOMER SERVICE",
+        "description": "Friendly 24/7 customer support"
+      },
+      "moneyBack": {
+        "title": "MONEY BACK GUARANTEE",
+        "description": "We reurn money within 30 days"
+      }
+    }
   },
   "about": {
     "title": "About page",

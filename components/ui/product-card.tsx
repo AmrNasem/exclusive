@@ -1,15 +1,21 @@
+"use client";
+
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
+import { Locale } from "@/i18n/routing";
 type ProductCardDTO = {
   id: string;
-  title: string;
+  title_en: string;
+  title_ar: string;
   price: number;
   oldPrice?: number;
-  description: string;
+  discountPercentage?: number;
+  description_en: string;
+  description_ar: string;
   category: string;
   image: string;
   rating: {
@@ -26,10 +32,11 @@ function ProductCard({
   className?: string;
 }) {
   const t = useTranslations("product");
+  const locale = useLocale() as Locale;
   return (
     <article
       className={cn(
-        "rounded-md duration-200 hover:-translate-y-1 block group h-full relative",
+        "rounded-sm duration-200 hover:-translate-y-1 block group h-full relative",
         className,
       )}
     >
@@ -38,15 +45,20 @@ function ProductCard({
         className="absolute inset-0 z-10 w-full h-full"
       />
 
-      <figure className="bg-product-card-bg relative h-62.5 min-w-67.5 overflow-hidden rounded-t-lg">
+      <figure className="bg-product-card-bg relative h-62.5 overflow-hidden rounded-t-lg">
         <button className="z-20 group-hover:opacity-100 absolute inset-e-2 top-2 w-7 h-7 flex items-center justify-center rounded-full bg-white duration-150 cursor-pointer">
           <Heart className="size-4 text-primary" />
         </button>
+        {product.discountPercentage && (
+          <span className="text-product-card-bg text-xs bg-secondary py-1 px-3 rounded-sm absolute top-3 inset-s-3">
+            -{Math.round(product.discountPercentage)}%
+          </span>
+        )}
         <Image
           src={product.image}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          alt={product.title}
+          alt={product[`title_${locale}`]}
           className="object-contain block group-hover:scale-[1.03] duration-150"
         />
         <div className="md:opacity-0 z-20 group-hover:opacity-100 md:translate-y-1 group-hover:translate-y-0 absolute bottom-0 inset-s-0 w-full duration-150">
@@ -65,7 +77,9 @@ function ProductCard({
       </figure>
       <div className="p-4 space-y-2">
         <h3 className="text-primary font-semibold line-clamp-2">
-          <Link href={`/product/${product.id}`}>{product.title}</Link>
+          <Link href={`/product/${product.id}`}>
+            {product[`title_${locale}`]}
+          </Link>
         </h3>
 
         <div className="flex gap-3 items-end font-medium">

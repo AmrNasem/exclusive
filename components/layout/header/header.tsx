@@ -14,7 +14,7 @@ export function SiteHeader() {
   return (
     <header className="bg-white text-[#202c46]">
       <PreHeader />
-      <div className="border-b border-[#e5e5e5]">
+      <div className="border-b border-grey-border">
         <div className="flex container items-center justify-between gap-5 py-4">
           <Link
             href="/"

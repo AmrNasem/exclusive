@@ -34,7 +34,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   secondary:
     "bg-secondary text-white hover:bg-secondary/90 focus-visible:ring-secondary",
   green:
-    "bg-green text-white hover:bg-green/90 focus-visible:ring-green",
+    "bg-button-green text-white hover:bg-button-green/90 focus-visible:ring-button-green",
   outline:
     "border border-[#E5E5E5] bg-white text-[#202C46] hover:bg-[#F5F5F5] focus-visible:ring-[#202C46]",
   ghost:
