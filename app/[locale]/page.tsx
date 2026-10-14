@@ -9,7 +9,7 @@ import ProsSection from "@/components/home/pros-section";
 import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 
 export default async function LocaleHomePage() {
-  const data = await fetchHomePageData().catch(() => getFallbackHomePageData());
+  const data = await fetchHomePageData(); //.catch(() => getFallbackHomePageData());
 
   const products = data.products.slice(0, 4);
 

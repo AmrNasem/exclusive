@@ -2,7 +2,7 @@
 
 import { HomePageData } from "@/lib/data/home";
 import { Section } from "../ui/section";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import usePaginate from "@/hooks/use-paginate";
@@ -56,7 +56,9 @@ export default function BrowseCategoriesSection({
             <div className="flex size-14 items-center justify-center">
               <Star className="size-6" />
             </div>
-            <span className="text-lg font-medium">{category[`name_${locale}`]}</span>
+            <span className="text-lg font-medium">
+              {category[`name_${locale}`]}
+            </span>
           </Link>
         ))}
       </div>

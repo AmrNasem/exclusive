@@ -2,7 +2,7 @@
 
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";

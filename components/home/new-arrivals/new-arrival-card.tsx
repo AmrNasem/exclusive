@@ -3,7 +3,7 @@ import { ProductCardSummary } from "@/lib/data/home";
 import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 export default async function NewArrivalCard({
   product,
