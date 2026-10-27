@@ -113,5 +113,10 @@
     "price": "السعر",
     "rating": "التقييم",
     "addToCart": "أضف إلى السلة"
+  },
+  "productPage": {
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر",
+    "reviews": "المراجعات"
   }
 }

@@ -3,9 +3,20 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
-import { Heart, ShieldCheck, Truck, ArrowLeft, ArrowRight } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import {
+  Heart,
+  ShieldCheck,
+  Truck,
+  ArrowLeft,
+  ArrowRight,
+  Star,
+} from "lucide-react";
 import { notFound } from "next/navigation";
+import { cn } from "@/lib/utils";
+import Counter from "@/components/product/counter";
+import Delivery from "@/components/icons/pros/delivery";
+import ReturnDelivery from "@/components/icons/product-page/return";
 
 export default async function ProductDetailPage({
   params,
@@ -13,9 +24,10 @@ export default async function ProductDetailPage({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { id } = await params;
-  const [data, locale] = await Promise.all([
+  const [data, locale, t] = await Promise.all([
     fetchHomePageData().catch(() => getFallbackHomePageData()),
     getLocale() as Promise<"en" | "ar">,
+    getTranslations("productPage"),
   ]);
 
   const product = data.products.find((item) => item.id === id);
@@ -25,7 +37,9 @@ export default async function ProductDetailPage({
   }
 
   const relatedProducts = data.products
-    .filter((item) => item.category === product.category && item.id !== product.id)
+    .filter(
+      (item) => item.category === product.category && item.id !== product.id,
+    )
     .slice(0, 4);
 
   const productTitle = product[`title_${locale}`];
@@ -46,8 +60,8 @@ export default async function ProductDetailPage({
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] p-4 md:p-6">
-          <div className="relative h-[420px] w-full overflow-hidden rounded-md bg-white">
+        <div className="rounded-md border border-[#E5E5E5] p-4 md:p-6">
+          <div className="relative h-105 w-full overflow-hidden rounded-md bg-white">
             <Image
               src={product.image}
               alt={productTitle}
@@ -60,40 +74,66 @@ export default async function ProductDetailPage({
 
         <div className="space-y-6">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-secondary">
-              {locale === "ar" ? "منتج" : "Product"}
-            </p>
-            <h1 className="mt-2 text-3xl font-bold text-primary md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold text-primary">
               {productTitle}
             </h1>
           </div>
+          <div className="flex gap-2 items-center">
+            <div className="flex gap-1">
+              {Array.from({ length: 5 }, (_, index) => (
+                <Star
+                  key={index}
+                  fill="currentColor"
+                  className={cn(
+                    "size-4",
+                    index < Math.round(product.rating.rate)
+                      ? "text-star-active"
+                      : "text-star-inactive",
+                  )}
+                />
+              ))}
+            </div>
+            <span className="text-sm text-primary/50">
+              ({product.rating.count} {t("reviews")})
+            </span>
+            {!!product.stock && (
+              <div className="flex gap-2 items-center">
+                <span className="text-primary/50">|</span>
+                <span className="text-button-green text-sm">
+                  {product.stock ? t("inStock") : t("outOfStock")}
+                </span>
+              </div>
+            )}
+          </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-3xl font-semibold text-primary">
-              ${product.price}
-            </span>
+            <span className="text-2xl text-primary">${product.price}</span>
             {product.oldPrice ? (
-              <span className="text-xl text-primary/40 line-through">
+              <span className="text-lg text-primary/40 line-through">
                 ${product.oldPrice}
               </span>
             ) : null}
           </div>
 
-          <p className="max-w-xl text-base leading-7 text-primary/80">{description}</p>
+          <p className="max-w-xl leading-7 text-primary/80 text-sm">
+            {description}
+          </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary" size="lg" className="min-w-[180px]">
+          <hr className="text-primary/50 my-8" />
+
+          <div className="flex flex-wrap items-center gap-3 my-10">
+            <Counter max={product.stock} />
+            <Button variant="secondary" size="md" className="min-w-37.5">
               {locale === "ar" ? "أضف إلى السلة" : "Add to cart"}
             </Button>
-            <Button variant="outline" size="lg" className="min-w-[180px]">
-              <Heart className="size-4" />
-              {locale === "ar" ? "إضافة للمفضلة" : "Add to wishlist"}
+            <Button variant="outline" size="md">
+              <Heart className="size-5" />
             </Button>
           </div>
 
-          <div className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] p-4">
+          <div className="rounded-md border border-[#E5E5E5] p-4">
             <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-3">
-              <Truck className="size-5 text-secondary" />
+              <Delivery color="black" />
               <div>
                 <p className="font-semibold text-primary">
                   {locale === "ar" ? "توصيل مجاني" : "Free delivery"}
@@ -106,7 +146,7 @@ export default async function ProductDetailPage({
               </div>
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <ShieldCheck className="size-5 text-secondary" />
+              <ReturnDelivery />
               <div>
                 <p className="font-semibold text-primary">
                   {locale === "ar" ? "ضمان الجودة" : "Quality guarantee"}
@@ -128,7 +168,10 @@ export default async function ProductDetailPage({
             <h2 className="text-2xl font-bold text-primary">
               {locale === "ar" ? "منتجات ذات صلة" : "Related products"}
             </h2>
-            <Link href="/category" className="inline-flex items-center gap-2 text-sm font-medium text-secondary">
+            <Link
+              href="/category"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary"
+            >
               {locale === "ar" ? "عرض الكل" : "View all"}
               {locale === "ar" ? <ArrowLeft /> : <ArrowRight />}
             </Link>

@@ -32,6 +32,7 @@ export type ProductCardSummary = {
   title_ar: string;
   description_en: string;
   description_ar: string;
+  stock?: number;
   price: number;
   oldPrice?: number;
   discountPercentage: number;
@@ -100,6 +101,7 @@ async function toProductCard(
     oldPrice: Number(
       (product.price / (1 - product.discountPercentage / 100)).toFixed(2),
     ),
+    stock: product.stock,
     discountPercentage: product.discountPercentage,
     description_en: product.description,
     description_ar: await englishToArabic(product.description),
@@ -109,6 +111,18 @@ async function toProductCard(
       rate: Number(product.rating.toFixed(1)),
       count: product.reviews.length,
     },
+  };
+}
+
+async function toNormalizedCategory({
+  name,
+  ...category
+}: { name: string } & Omit<DummyCategory, "name">): Promise<CategorySummary> {
+  return {
+    ...category,
+    name_en: name,
+    name_ar: await englishToArabic(name),
+    accent: "",
   };
 }
 
@@ -132,12 +146,7 @@ export async function fetchHomePageData(): Promise<HomePageData> {
     products.products.map(toProductCard),
   );
   const normalizedCategories = await Promise.all(
-    categories.map(async ({ name, ...category }) => ({
-      ...category,
-      name_en: name,
-      name_ar: await englishToArabic(name),
-      accent: "",
-    })),
+    categories.map(toNormalizedCategory),
   );
 
   return {

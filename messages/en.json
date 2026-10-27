@@ -111,5 +111,10 @@
     "price": "Price",
     "rating": "Rating",
     "addToCart": "Add to Cart"
+  },
+  "productPage": {
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "reviews": "Reviews"
   }
 }
