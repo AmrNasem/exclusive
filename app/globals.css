@@ -22,7 +22,7 @@
   /* Brand / button colors extracted directly from the Figma color guide */
   --color-button-primary: #000000;
   --color-button-secondary: #db4444;
-  --color-button-green: #00FF66;
+  --color-button-green: #00ff66;
   --color-button-hover: #e2b93b;
   --color-button-hover-strong: #eb5757;
 
@@ -83,6 +83,11 @@
   --radius-sm: 4px;
   --radius-md: 7px;
   --radius-lg: 12px;
+
+  --animate-in: animate-in 300ms;
+  --animate-out: animate-out 300ms;
+  --animate-fade-in: fade-in 300ms;
+  --animate-fade-out: fade-out 300ms;
 }
 
 @theme {
@@ -123,10 +128,38 @@
   --radius-lg: var(--radius-lg);
   --shadow-default: var(--default-shadow);
   --shadow-secondary: var(--secondary-shadow);
+
+  --animate-in: var(--animate-in) --animate-out: var(--animate-out)
+    --animate-fade-in: var(--animate-fade-in)
+    --animate-fade-out: var(--animate-fade-out);
 }
 
 body {
   background: var(--color-background);
   color: var(--color-primary);
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+@keyframes animate-in {
+  from {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes animate-out {
+  to {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 90%;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 90%;
+  }
 }

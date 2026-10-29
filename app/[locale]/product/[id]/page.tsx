@@ -4,19 +4,12 @@ import { Link } from "@/i18n/navigation";
 import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import {
-  Heart,
-  ShieldCheck,
-  Truck,
-  ArrowLeft,
-  ArrowRight,
-  Star,
-} from "lucide-react";
+import { Heart, ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
-import Counter from "@/components/product/counter";
 import Delivery from "@/components/icons/pros/delivery";
 import ReturnDelivery from "@/components/icons/product-page/return";
+import AddToCart from "@/components/product/add-to-cart";
 
 export default async function ProductDetailPage({
   params,
@@ -38,7 +31,9 @@ export default async function ProductDetailPage({
 
   const relatedProducts = data.products
     .filter(
-      (item) => item.category === product.category && item.id !== product.id,
+      (item) =>
+        item[`category_${locale}`] === product[`category_${locale}`] &&
+        item.id !== product.id,
     )
     .slice(0, 4);
 
@@ -52,8 +47,11 @@ export default async function ProductDetailPage({
           {locale === "ar" ? "الرئيسية" : "Home"}
         </Link>
         <span>/</span>
-        <Link href="/category" className="hover:text-secondary">
-          {locale === "ar" ? "الفئات" : "Categories"}
+        <Link
+          href={`/category/${product[`category_en`]}`}
+          className="hover:text-secondary"
+        >
+          {product[`category_${locale}`]}
         </Link>
         <span>/</span>
         <span className="text-primary">{productTitle}</span>
@@ -122,10 +120,11 @@ export default async function ProductDetailPage({
           <hr className="text-primary/50 my-8" />
 
           <div className="flex flex-wrap items-center gap-3 my-10">
-            <Counter max={product.stock} />
-            <Button variant="secondary" size="md" className="min-w-37.5">
-              {locale === "ar" ? "أضف إلى السلة" : "Add to cart"}
-            </Button>
+            <AddToCart
+              locale={locale}
+              stock={product.stock}
+              productId={product.id}
+            />
             <Button variant="outline" size="md">
               <Heart className="size-5" />
             </Button>
@@ -169,7 +168,7 @@ export default async function ProductDetailPage({
               {locale === "ar" ? "منتجات ذات صلة" : "Related products"}
             </h2>
             <Link
-              href="/category"
+              href={`/category/${product[`category_${locale}`]}`}
               className="inline-flex items-center gap-2 text-sm font-medium text-secondary"
             >
               {locale === "ar" ? "عرض الكل" : "View all"}

@@ -7,32 +7,37 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
 import { Locale } from "@/i18n/routing";
-type ProductCardDTO = {
-  id: string;
-  title_en: string;
-  title_ar: string;
-  price: number;
-  oldPrice?: number;
-  discountPercentage?: number;
-  description_en: string;
-  description_ar: string;
-  category: string;
-  image: string;
-  rating: {
-    rate: number;
-    count: number;
-  };
-};
+import useCart from "@/hooks/use-cart";
+import { ProductCardSummary } from "@/lib/data/home";
+
+// type ProductCardDTO = {
+//   id: string;
+//   title_en: string;
+//   title_ar: string;
+//   price: number;
+//   oldPrice?: number;
+//   discountPercentage?: number;
+//   description_en: string;
+//   description_ar: string;
+//   category: string;
+//   image: string;
+//   rating: {
+//     rate: number;
+//     count: number;
+//   };
+// };
 
 function ProductCard({
   product,
   className,
 }: {
-  product: ProductCardDTO;
+  product: ProductCardSummary;
   className?: string;
 }) {
   const t = useTranslations("product");
   const locale = useLocale() as Locale;
+  const { handleAddToCart } = useCart(product.id);
+
   return (
     <article
       className={cn(
@@ -68,6 +73,7 @@ function ProductCard({
           </AddToCart> */}
           <Button
             variant="primary"
+            onClick={() => handleAddToCart()}
             className="rounded-t-none duration-200 flex gap-2 items-center justify-center w-full text-sm px-1 py-2 cursor-pointer"
           >
             <ShoppingCart className="size-4" />

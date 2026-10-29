@@ -1,12 +1,13 @@
 "use client";
 
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import NavLinks from "./nav-links";
 import PreHeader from "./pre-header";
 import SearchBar from "./search-bar";
+import CartNavigator from "./cart-navigator";
 
 export function SiteHeader() {
   const t = useTranslations("common");
@@ -36,13 +37,7 @@ export function SiteHeader() {
               <Heart className="size-5" />
             </button>
 
-            <button
-              type="button"
-              aria-label={t("cart")}
-              className="flex size-8 cursor-pointer items-center justify-center rounded-full text-primary transition-colors hover:bg-[#f5f5f5]"
-            >
-              <ShoppingCart className="size-5" />
-            </button>
+            <CartNavigator />
           </div>
         </div>
       </div>

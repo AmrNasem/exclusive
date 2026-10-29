@@ -118,5 +118,46 @@
     "inStock": "متوفر",
     "outOfStock": "غير متوفر",
     "reviews": "المراجعات"
+  },
+  "commerce": {
+    "cart": "السلة",
+    "wishlist": "قائمة الرغبات",
+    "checkout": "إتمام الشراء",
+    "orderSummary": "ملخص الطلب",
+    "addToCart": "أضف إلى السلة",
+    "remove": "إزالة",
+    "continueShopping": "متابعة التسوق",
+    "proceedToCheckout": "المتابعة إلى إتمام الشراء",
+    "emptyCart": "سلة التسوق فارغة",
+    "emptyCartDescription": "يبدو أنك لم تضف أي منتجات إلى سلة التسوق بعد.",
+    "browseProducts": "تصفح المنتجات",
+    "cartLoading": "جارٍ تحميل سلة التسوق...",
+    "cartItems": "المنتج",
+    "unitPrice": "السعر",
+    "quantity": "الكمية",
+    "subtotal": "الإجمالي الفرعي",
+    "lineTotal": "إجمالي السطر",
+    "removeItem": "إزالة {product} من السلة",
+    "decreaseQuantity": "تقليل كمية {product}",
+    "increaseQuantity": "زيادة كمية {product}",
+    "itemCount": "{count} عنصر ",
+    "singleItem": "عنصر واحد",
+    "shipping": "الشحن",
+    "free": "مجانًا",
+    "total": "الإجمالي"
+  },
+  "messages": {
+    "cart": {
+      "success": {
+        "add": "تم إضافة المنتج إلى السلة!",
+        "remove": "تم إزالة المنتج من السلة!"
+      },
+      "error": {
+        "add": "خطأ! لم يتم إضافة المنتج إلى السلة!",
+        "remove": "خطأ! لم يتم إزالة المنتج من السلة!",
+        "increment": "خطأ! لم يتم زيادة كمية المنتج!",
+        "decrement": "خطأ! لم يتم تقليل كمية المنتج!"
+      }
+    }
   }
 }

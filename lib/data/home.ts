@@ -1,30 +1,7 @@
+import { DummyCategory, DummyProduct } from "@/types/data.type";
 import { englishToArabic } from "../utils";
-
-export type DummyProduct = {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  discountPercentage: number;
-  rating: number;
-  reviews: {
-    rating: number;
-    comment: string;
-    date: string;
-    reviewerName: string;
-    reviewerEmail: string;
-  }[];
-  category: string;
-  thumbnail: string;
-  images: string[];
-  stock: number;
-};
-
-export type DummyCategory = {
-  slug: string;
-  name: string;
-  url: string;
-};
+import { toProductCard } from "@/mappers/product.mapper";
+import { API_URL } from "../constants";
 
 export type ProductCardSummary = {
   id: string;
@@ -36,7 +13,8 @@ export type ProductCardSummary = {
   price: number;
   oldPrice?: number;
   discountPercentage: number;
-  category: string;
+  category_en: string;
+  category_ar: string;
   image: string;
   rating: {
     rate: number;
@@ -67,17 +45,15 @@ export type HomePageData = {
 //   newArrival: ProductCardSummary[];
 // };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 const PRODUCT_API_URL = `${API_URL}/products?limit=100`;
 const CATEGORY_API_URL = `${API_URL}/products/categories`;
 
-const categoryLabels: Record<string, string> = {
-  electronics: "Electronics",
-  jewelery: "Jewelry",
-  "men's clothing": "Men's Clothing",
-  "women's clothing": "Women's Clothing",
-};
+// const categoryLabels: Record<string, string> = {
+//   electronics: "Electronics",
+//   jewelery: "Jewelry",
+//   "men's clothing": "Men's Clothing",
+//   "women's clothing": "Women's Clothing",
+// };
 
 // const categoryAccents: string[] = [
 //   "bg-[#E7F0FF] text-[#1D4ED8]",
@@ -86,42 +62,25 @@ const categoryLabels: Record<string, string> = {
 //   "bg-[#FCE7F3] text-[#BE185D]",
 // ];
 
-function normalizeCategory(category: string) {
-  return categoryLabels[category.toLowerCase()] ?? category;
-}
-
-async function toProductCard(
-  product: DummyProduct,
-): Promise<ProductCardSummary> {
-  return {
-    id: String(product.id),
-    title_en: product.title,
-    title_ar: await englishToArabic(product.title),
-    price: Number(product.price.toFixed(2)),
-    oldPrice: Number(
-      (product.price / (1 - product.discountPercentage / 100)).toFixed(2),
-    ),
-    stock: product.stock,
-    discountPercentage: product.discountPercentage,
-    description_en: product.description,
-    description_ar: await englishToArabic(product.description),
-    category: normalizeCategory(product.category),
-    image: product.thumbnail,
-    rating: {
-      rate: Number(product.rating.toFixed(1)),
-      count: product.reviews.length,
-    },
-  };
-}
+// function normalizeCategory(category: string) {
+//   return categoryLabels[category.toLowerCase()] ?? category;
+// }
 
 async function toNormalizedCategory({
   name,
   ...category
 }: { name: string } & Omit<DummyCategory, "name">): Promise<CategorySummary> {
+  let name_ar;
+  try {
+    name_ar = await englishToArabic(name);
+  } catch {
+    console.log("Failed to translate category!");
+    name_ar = name;
+  }
   return {
     ...category,
     name_en: name,
-    name_ar: await englishToArabic(name),
+    name_ar,
     accent: "",
   };
 }
@@ -167,7 +126,8 @@ export function getFallbackHomePageData(): HomePageData {
       discountPercentage: 11,
       description_en: "Immersive sound with deep bass and all-day comfort.",
       description_ar: "Immersive sound with deep bass and all-day comfort.",
-      category: "Electronics",
+      category_en: "Electronics",
+      category_ar: "إلكترونيات",
       image: "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg",
       rating: { rate: 4.8, count: 420 },
     },
@@ -180,7 +140,8 @@ export function getFallbackHomePageData(): HomePageData {
       discountPercentage: 11,
       description_en: "A tailored silhouette built for everyday wear.",
       description_ar: "A tailored silhouette built for everyday wear.",
-      category: "Men's Clothing",
+      category_en: "Men's Clothing",
+      category_ar: "ملابس رجالي",
       image: "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg",
       rating: { rate: 4.6, count: 280 },
     },
@@ -195,7 +156,8 @@ export function getFallbackHomePageData(): HomePageData {
         "Track workouts, notifications, and daily health metrics.",
       description_ar:
         "Track workouts, notifications, and daily health metrics.",
-      category: "Electronics",
+      category_en: "Electronics",
+      category_ar: "إلكترونيات",
       image: "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg",
       rating: { rate: 4.7, count: 195 },
     },
@@ -208,7 +170,8 @@ export function getFallbackHomePageData(): HomePageData {
       discountPercentage: 11,
       description_en: "Clean, versatile, and ready for daily essentials.",
       description_ar: "Clean, versatile, and ready for daily essentials.",
-      category: "Women's Clothing",
+      category_en: "Women's Clothing",
+      category_ar: "ملابس حريمي",
       image: "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg",
       rating: { rate: 4.5, count: 214 },
     },

@@ -116,5 +116,46 @@
     "inStock": "In Stock",
     "outOfStock": "Out of Stock",
     "reviews": "Reviews"
+  },
+  "commerce": {
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "checkout": "Checkout",
+    "orderSummary": "Order Summary",
+    "addToCart": "Add to Cart",
+    "remove": "Remove",
+    "continueShopping": "Continue Shopping",
+    "proceedToCheckout": "Proceed to Checkout",
+    "emptyCart": "Your cart is empty",
+    "emptyCartDescription": "Looks like you have not added anything to your cart yet.",
+    "browseProducts": "Browse products",
+    "cartLoading": "Loading your cart...",
+    "cartItems": "Product",
+    "unitPrice": "Price",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "lineTotal": "Line total",
+    "removeItem": "Remove {product} from cart",
+    "decreaseQuantity": "Decrease quantity of {product}",
+    "increaseQuantity": "Increase quantity of {product}",
+    "itemCount": "{count} items",
+    "singleItem": "1 item",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total"
+  },
+  "messages": {
+    "cart": {
+      "success": {
+        "add": "Product added to cart!",
+        "remove": "Product removed from cart!"
+      },
+      "error": {
+        "add": "Failed to add product to cart!",
+        "remove": "Failed to remove product from cart!",
+        "increment": "Failed to increase product quantity!",
+        "decrement": "Failed to decrease product quantity!"
+      }
+    }
   }
 }

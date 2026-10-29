@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/layout/footer";
 import { SiteHeader } from "@/components/layout/header/header";
+import { CommerceStoreHydrator } from "@/components/commerce/commerce-store-hydrator";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -31,6 +32,7 @@ export default async function LocaleLayout({
         dir={locale === "ar" ? "rtl" : "ltr"}
         className="flex min-h-screen flex-col"
       >
+        <CommerceStoreHydrator />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

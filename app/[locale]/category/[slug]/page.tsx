@@ -30,7 +30,7 @@ export default async function CategoryPage({
   }
 
   const products = data.products.filter((product) => {
-    const normalizedCategory = product.category.toLowerCase();
+    const normalizedCategory = product.category_en.toLowerCase();
     const normalizedSlug = category.slug.toLowerCase();
     const normalizedName = category.name_en.toLowerCase();
 
