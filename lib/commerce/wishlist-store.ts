@@ -20,6 +20,7 @@ type WishlistStore = {
   addItem: (product: ProductCardSummary) => void;
   removeItem: (productId: string) => void;
   toggleItem: (product: ProductCardSummary) => boolean;
+  clearItems: () => void;
 };
 
 const WISHLIST_STORAGE_KEY = "exclusive-wishlist";
@@ -27,7 +28,9 @@ const WISHLIST_STORAGE_KEY = "exclusive-wishlist";
 const safeStorage: StateStorage = {
   getItem(name) {
     try {
-      return typeof window === "undefined" ? null : window.localStorage.getItem(name);
+      return typeof window === "undefined"
+        ? null
+        : window.localStorage.getItem(name);
     } catch {
       return null;
     }
@@ -103,6 +106,9 @@ export const useWishlistStore = create<WishlistStore>()(
         }));
 
         return !isSaved;
+      },
+      clearItems: () => {
+        set(() => ({ items: [] }));
       },
     }),
     {

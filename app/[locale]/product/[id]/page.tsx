@@ -1,15 +1,15 @@
 import ProductCard from "@/components/ui/product-card";
-import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Heart, ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Delivery from "@/components/icons/pros/delivery";
 import ReturnDelivery from "@/components/icons/product-page/return";
 import AddToCart from "@/components/product/add-to-cart";
+import ToggleWishlist from "@/components/product/toggle-wishlist";
 
 export default async function ProductDetailPage({
   params,
@@ -28,7 +28,6 @@ export default async function ProductDetailPage({
   if (!product) {
     notFound();
   }
-
   const relatedProducts = data.products
     .filter(
       (item) =>
@@ -125,9 +124,7 @@ export default async function ProductDetailPage({
               stock={product.stock}
               productId={product.id}
             />
-            <Button variant="outline" size="md">
-              <Heart className="size-5" />
-            </Button>
+            <ToggleWishlist productId={product.id} />
           </div>
 
           <div className="rounded-md border border-[#E5E5E5] p-4">

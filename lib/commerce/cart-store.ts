@@ -7,11 +7,7 @@ import {
   type StateStorage,
 } from "zustand/middleware";
 
-import {
-  isProductSnapshot,
-  toPositiveInteger,
-  type CartItem,
-} from "./types";
+import { isProductSnapshot, toPositiveInteger, type CartItem } from "./types";
 
 type PersistedCartState = {
   items: CartItem[];
@@ -33,7 +29,9 @@ const CART_STORAGE_KEY = "exclusive-cart";
 const safeStorage: StateStorage = {
   getItem(name) {
     try {
-      return typeof window === "undefined" ? null : window.localStorage.getItem(name);
+      return typeof window === "undefined"
+        ? null
+        : window.localStorage.getItem(name);
     } catch {
       return null;
     }
@@ -98,7 +96,7 @@ export const useCartStore = create<CartStore>()(
     (set) => ({
       items: [],
       hasHydrated: false,
-      addItem: ({product, quantity = 1}) => {
+      addItem: ({ product, quantity = 1 }) => {
         const safeQuantity = toPositiveInteger(quantity);
 
         if (!safeQuantity || !isProductSnapshot(product)) {
@@ -106,13 +104,17 @@ export const useCartStore = create<CartStore>()(
         }
 
         set((state) => {
-          const existing = state.items.find((item) => item.product.id === product.id);
+          const existing = state.items.find(
+            (item) => item.product.id === product.id,
+          );
 
           if (!existing) {
             return { items: [...state.items, { product, quantity }] };
           }
 
-          const combinedQuantity = toPositiveInteger(existing.quantity + safeQuantity);
+          const combinedQuantity = toPositiveInteger(
+            existing.quantity + safeQuantity,
+          );
 
           if (!combinedQuantity) {
             return state;
@@ -141,7 +143,9 @@ export const useCartStore = create<CartStore>()(
 
         set((state) => ({
           items: state.items.map((item) =>
-            item.product.id === productId ? { ...item, quantity: safeQuantity } : item,
+            item.product.id === productId
+              ? { ...item, quantity: safeQuantity }
+              : item,
           ),
         }));
       },
@@ -166,7 +170,7 @@ export const useCartStore = create<CartStore>()(
 
             return {
               ...item,
-              quantity: (item.quantity - 1),
+              quantity: item.quantity - 1,
             };
           }),
         }));

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Locale } from "@/i18n/routing";
 import useCart from "@/hooks/use-cart";
 import { ProductCardSummary } from "@/lib/data/home";
+import useWishlist from "@/hooks/use-wishlist";
 
 // type ProductCardDTO = {
 //   id: string;
@@ -37,6 +38,7 @@ function ProductCard({
   const t = useTranslations("product");
   const locale = useLocale() as Locale;
   const { handleAddToCart } = useCart(product.id);
+  const { handleToggleProduct, isWishlisted, isPending } = useWishlist(product.id);
 
   return (
     <article
@@ -51,8 +53,17 @@ function ProductCard({
       />
 
       <figure className="bg-product-card-bg relative h-62.5 overflow-hidden rounded-t-lg">
-        <button className="z-20 group-hover:opacity-100 absolute inset-e-2 top-2 w-7 h-7 flex items-center justify-center rounded-full bg-white duration-150 cursor-pointer">
-          <Heart className="size-4 text-primary" />
+        <button
+          onClick={handleToggleProduct}
+          disabled={isPending}
+          className="disabled:opacity-50 z-20 group-hover:opacity-100 absolute inset-e-2 top-2 w-7 h-7 flex items-center justify-center rounded-full bg-white duration-150 enabled:cursor-pointer"
+        >
+          <Heart
+            className={cn(
+              "size-4",
+              isWishlisted ? "fill-current text-red-500" : "text-primary",
+            )}
+          />
         </button>
         {product.discountPercentage && (
           <span className="text-product-card-bg text-xs bg-secondary py-1 px-3 rounded-sm absolute top-3 inset-s-3">

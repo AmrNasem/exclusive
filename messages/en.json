@@ -142,7 +142,16 @@
     "singleItem": "1 item",
     "shipping": "Shipping",
     "free": "Free",
-    "total": "Total"
+    "total": "Total",
+    "savedItems": "Saved for later",
+    "wishlistItemCount": "{count} saved items",
+    "wishlistLoading": "Loading your wishlist...",
+    "emptyWishlist": "Your wishlist is empty",
+    "emptyWishlistDescription": "Save products you love and they will be waiting here.",
+    "moveToCart": "Move to Cart",
+    "outOfStock": "Out of Stock",
+    "removeWishlistItem": "Remove {product} from wishlist",
+    "moveAllToCart": "Move all to cart"
   },
   "messages": {
     "cart": {
@@ -155,6 +164,18 @@
         "remove": "Failed to remove product from cart!",
         "increment": "Failed to increase product quantity!",
         "decrement": "Failed to decrease product quantity!"
+      }
+    },
+    "wishlist": {
+      "success": {
+        "add": "Product added to wishlist.",
+        "remove": "Product removed from wishlist.",
+        "moveToCart": "Product moved to cart."
+      },
+      "error": {
+        "add": "Failed to add product to wishlist.",
+        "remove": "Failed to remove product from wishlist.",
+        "moveToCart": "Failed to move product to cart."
       }
     }
   }
