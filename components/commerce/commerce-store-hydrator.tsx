@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 
-import { hydrateCartStore } from "@/lib/commerce/cart-store";
-import { hydrateWishlistStore } from "@/lib/commerce/wishlist-store";
+import { hydrateCartStore } from "@/store/cart-store";
+import { hydrateWishlistStore } from "@/store/wishlist-store";
 
 export function CommerceStoreHydrator() {
   useEffect(() => {

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import type { ProductCardSummary } from "@/lib/data/home";
 import { cn } from "@/lib/utils";
-import { useWishlistStore } from "@/lib/commerce/wishlist-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 
 type WishlistToggleButtonProps = {
   product: ProductCardSummary;
@@ -51,7 +51,9 @@ export function WishlistToggleButton({
         className,
       )}
     >
-      <Heart className={cn("size-5", isSaved ? "fill-current text-secondary" : "")} />
+      <Heart
+        className={cn("size-5", isSaved ? "fill-current text-secondary" : "")}
+      />
       {!iconOnly ? <span>{label}</span> : null}
     </button>
   );

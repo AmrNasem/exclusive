@@ -1,6 +1,6 @@
-import { CartItem } from "@/lib/commerce/types";
 import { DummyProduct } from "@/types/data.type";
 import { toProductCard } from "./product.mapper";
+import { CartItem } from "@/types/cart.type";
 
 export async function toCartItem(
   product: DummyProduct,

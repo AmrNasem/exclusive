@@ -1,10 +1,6 @@
-export type CartProduct = {
-  id: string;
-  title_en: string;
-  title_ar: string;
-  thumbnail: string;
-  stock?: number;
-  price: number;
+import { ProductCardSummary } from "@/lib/data/home";
+
+export type CartItem = {
+  product: ProductCardSummary;
   quantity: number;
-  subtotal: number;
 };

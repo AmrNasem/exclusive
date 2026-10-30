@@ -1,6 +1,6 @@
 "use client";
 
-import { useWishlistStore } from "@/lib/commerce/wishlist-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 import { toggleProduct } from "@/services/wishlist.service";
 import { useToast } from "./use-toast";
 import { useCallback, useState } from "react";

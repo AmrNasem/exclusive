@@ -1,6 +1,6 @@
 "use client";
 
-import { useCartStore } from "@/lib/commerce/cart-store";
+import { useCartStore } from "@/store/cart-store";
 import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";

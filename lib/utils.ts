@@ -12,3 +12,11 @@ export function englishToArabic(text: string) {
     to: "ar",
   });
 }
+
+export function toPositiveInteger(value: number): number | null {
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    return null;
+  }
+
+  return value;
+}

@@ -9,11 +9,11 @@ import {
   selectCartItemCount,
   selectCartSubtotal,
   useCartStore,
-} from "@/lib/commerce/cart-store";
+} from "@/store/cart-store";
 import { Button } from "@/components/ui/button";
-import type { CartItem } from "@/lib/commerce/types";
 import { Locale } from "@/i18n/routing";
 import useCart from "@/hooks/use-cart";
+import { CartItem } from "@/types/cart.type";
 
 function formatPrice(value: number, locale: string) {
   return new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-US", {

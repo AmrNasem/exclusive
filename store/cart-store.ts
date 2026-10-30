@@ -7,7 +7,9 @@ import {
   type StateStorage,
 } from "zustand/middleware";
 
-import { isProductSnapshot, toPositiveInteger, type CartItem } from "./types";
+import { isProductSnapshot } from "@/lib/product/utils";
+import { toPositiveInteger } from "@/lib/utils";
+import { CartItem } from "@/types/cart.type";
 
 type PersistedCartState = {
   items: CartItem[];

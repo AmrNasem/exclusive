@@ -6,7 +6,7 @@ import FlashSalesSection from "@/components/home/flash-sales/flash-sales";
 import HeroSection from "@/components/home/hero/hero";
 import NewArrivalsSection from "@/components/home/new-arrivals/new-arrivals";
 import ProsSection from "@/components/home/pros-section";
-import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
+import { fetchHomePageData } from "@/lib/data/home";
 
 export default async function LocaleHomePage() {
   const data = await fetchHomePageData(); //.catch(() => getFallbackHomePageData());

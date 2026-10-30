@@ -8,14 +8,14 @@ import {
 } from "zustand/middleware";
 
 import type { ProductCardSummary } from "@/lib/data/home";
-import { isProductSnapshot, type WishlistItem } from "./types";
+import { isProductSnapshot } from "@/lib/product/utils";
 
 type PersistedWishlistState = {
-  items: WishlistItem[];
+  items: ProductCardSummary[];
 };
 
 type WishlistStore = {
-  items: WishlistItem[];
+  items: ProductCardSummary[];
   hasHydrated: boolean;
   addItem: (product: ProductCardSummary) => void;
   removeItem: (productId: string) => void;
@@ -55,12 +55,12 @@ const safeStorage: StateStorage = {
   },
 };
 
-function sanitizeWishlistItems(value: unknown): WishlistItem[] {
+function sanitizeWishlistItems(value: unknown): ProductCardSummary[] {
   if (!Array.isArray(value)) {
     return [];
   }
 
-  const itemsById = new Map<string, WishlistItem>();
+  const itemsById = new Map<string, ProductCardSummary>();
 
   for (const candidate of value) {
     if (isProductSnapshot(candidate)) {

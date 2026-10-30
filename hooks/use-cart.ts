@@ -1,4 +1,4 @@
-import { useCartStore } from "@/lib/commerce/cart-store";
+import { useCartStore } from "@/store/cart-store";
 import {
   addToCart,
   decrementQuantityAction,

@@ -5,11 +5,11 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import type { ProductCardSummary } from "@/lib/data/home";
-import { useCartStore } from "@/lib/commerce/cart-store";
-import { useWishlistStore } from "@/lib/commerce/wishlist-store";
-import { toPositiveInteger } from "@/lib/commerce/types";
+import { useCartStore } from "@/store/cart-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 import { Button } from "@/components/ui/button";
-import { WishlistToggleButton } from "@/components/commerce/wishlist-toggle-button";
+import { WishlistToggleButton } from "@/components/product/wishlist-toggle-button";
+import { toPositiveInteger } from "@/lib/utils";
 
 export function ProductDetailActions({
   product,

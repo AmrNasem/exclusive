@@ -1,6 +1,6 @@
 "use client";
 
-import { useWishlistStore } from "@/lib/commerce/wishlist-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
