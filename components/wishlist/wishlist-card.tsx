@@ -8,13 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import WishlistProductImage from "./wishlist-product-image";
-
-function formatPrice(value: number, locale: Locale) {
-  return new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(value);
-}
+import { formatPrice } from "@/lib/utils";
 
 export default function WishlistCard({
   product,

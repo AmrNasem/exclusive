@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/layout/footer";
 import { SiteHeader } from "@/components/layout/header/header";
-import { CommerceStoreHydrator } from "@/components/commerce/commerce-store-hydrator";
+import { CommerceStoreHydrator } from "@/components/layout/commerce-store-hydrator";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {

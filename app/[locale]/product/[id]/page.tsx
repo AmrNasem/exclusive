@@ -41,6 +41,7 @@ export default async function ProductDetailPage({
 
   return (
     <div className="container py-8 md:py-12">
+
       <div className="mb-6 flex items-center gap-2 text-sm text-primary/70">
         <Link href="/" className="hover:text-secondary">
           {locale === "ar" ? "الرئيسية" : "Home"}
