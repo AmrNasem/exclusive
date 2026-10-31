@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import { useCartStore } from "@/store/cart-store";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { ArrowRight } from "lucide-react";
@@ -8,9 +9,11 @@ import { useTranslations } from "use-intl";
 function MoveAllToCart({ isReady }: { isReady: boolean }) {
   const locale = useLocale();
   const t = useTranslations("commerce");
+  const feedbackT = useTranslations("messages.wishlist");
   const addItem = useCartStore((state) => state.addItem);
   const items = useWishlistStore((state) => state.items);
   const clearItems = useWishlistStore((state) => state.clearItems);
+  const { success } = useToast();
 
   function handleMoveAllToCart() {
     if (!isReady) {
@@ -20,7 +23,9 @@ function MoveAllToCart({ isReady }: { isReady: boolean }) {
 
     items.forEach((item) => addItem({ product: item, quantity: 1 }));
     clearItems();
+    success(feedbackT("success.moveAllToCart"));
   }
+
   return (
     <Button
       variant="outline"

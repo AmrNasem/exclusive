@@ -1,3 +1,4 @@
+import { Locale } from "@/i18n/routing";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import translate from "translate";

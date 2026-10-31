@@ -170,12 +170,15 @@
       "success": {
         "add": "Product added to wishlist.",
         "remove": "Product removed from wishlist.",
-        "moveToCart": "Product moved to cart."
+        "moveToCart": "Product moved to cart.",
+        "moveAllToCart": "All wishlist products moved to cart."
+
       },
       "error": {
         "add": "Failed to add product to wishlist.",
         "remove": "Failed to remove product from wishlist.",
         "moveToCart": "Failed to move product to cart."
+        
       }
     }
   }
