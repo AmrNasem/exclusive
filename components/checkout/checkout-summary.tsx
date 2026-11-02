@@ -18,7 +18,7 @@ const paymentLogos = [
   { src: "/images/commerce/payment-nagad.png", alt: "Nagad" },
 ];
 
-export function CheckoutSummary() {
+export function CheckoutSummary({ isReviewing }: { isReviewing: boolean }) {
   const t = useTranslations("commerce");
   const checkoutT = useTranslations("commerce.checkoutForm");
   const locale = useLocale() as Locale;
@@ -152,10 +152,10 @@ export function CheckoutSummary() {
       >
         {isSubmitting ? (
           <Loader2 className="animate-spin" />
-        ) : paymentMethod === "cash" ? (
+        ) : isReviewing ? (
           checkoutT("placeOrder")
         ) : (
-          checkoutT("proceedToPayment")
+          checkoutT("reviewOrder")
         )}
       </Button>
     </aside>

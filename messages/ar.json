@@ -163,6 +163,7 @@
       "email": "البريد الإلكتروني",
       "postalCode": "الرمز البريدي",
       "reviewTitle": "مراجعة الطلب",
+      "reviewOrder": "مراجعة الطلب",
       "backToShipping": "العودة إلى الشحن",
       "breadcrumb": "مسار التنقل",
       "paymentMethod": "طريقة الدفع",

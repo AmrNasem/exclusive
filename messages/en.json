@@ -161,6 +161,7 @@
       "email": "Email Address",
       "postalCode": "Postal Code",
       "reviewTitle": "Review Order",
+      "reviewOrder": "Review order",
       "backToShipping": "Back to Shipping",
       "breadcrumb": "Breadcrumb",
       "paymentMethod": "Payment method",
