@@ -153,7 +153,32 @@
     "moveToCart": "نقل إلى السلة",
     "outOfStock": "غير متوفر",
     "removeWishlistItem": "إزالة {product} من قائمة الرغبات",
-    "moveAllToCart": "نقل الكل إلى السلة"
+    "moveAllToCart": "نقل الكل إلى السلة",
+    "checkoutForm": {
+      "billingDetails": "تفاصيل الفاتورة",
+      "fullName": "الاسم الكامل",
+      "address": "عنوان الشارع",
+      "city": "المدينة",
+      "phone": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "postalCode": "الرمز البريدي",
+      "reviewTitle": "مراجعة الطلب",
+      "backToShipping": "العودة إلى الشحن",
+      "breadcrumb": "مسار التنقل",
+      "paymentMethod": "طريقة الدفع",
+      "bank": "البنك",
+      "bankCards": "وسائل الدفع البنكية المتاحة",
+      "cashOnDelivery": "الدفع عند الاستلام",
+      "couponCode": "رمز القسيمة",
+      "applyCoupon": "تطبيق القسيمة",
+      "placeOrder": "تأكيد الطلب",
+      "proceedToPayment": "المتابعة إلى الدفع",
+      "validation": {
+        "required": "هذا الحقل مطلوب.",
+        "invalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
+        "invalidPhone": "أدخل رقم هاتف يتكون من 7 إلى 15 رقمًا."
+      }
+    }
   },
   "messages": {
     "cart": {
@@ -179,6 +204,14 @@
         "add": "خطأ! لم يتم إضافة المنتج إلى قائمة الرغبات!",
         "remove": "خطأ! لم يتم إزالة المنتج من قائمة الرغبات!",
         "moveToCart": "خطأ! لم يتم نقل المنتج إلى السلة!"
+      }
+    },
+    "checkout": {
+      "success": {
+        "placeOrder": "تم تأكيد طلبك بنجاح!"
+      },
+      "error": {
+        "placeOrder": "خطأ! لم يتم تأكيد الطلب"
       }
     }
   }

@@ -6,7 +6,7 @@ export type ShippingAddress = {
   phone: string;
   address: string;
   city: string;
-  postalCode: string;
+  postalCode?: string;
 };
 
 export type OrderSummary = {

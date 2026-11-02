@@ -151,7 +151,32 @@
     "moveToCart": "Move to Cart",
     "outOfStock": "Out of Stock",
     "removeWishlistItem": "Remove {product} from wishlist",
-    "moveAllToCart": "Move all to cart"
+    "moveAllToCart": "Move all to cart",
+    "checkoutForm": {
+      "billingDetails": "Billing Details",
+      "fullName": "Full Name",
+      "address": "Street Address",
+      "city": "Town/City",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "postalCode": "Postal Code",
+      "reviewTitle": "Review Order",
+      "backToShipping": "Back to Shipping",
+      "breadcrumb": "Breadcrumb",
+      "paymentMethod": "Payment method",
+      "bank": "Bank",
+      "bankCards": "Supported bank payment methods",
+      "cashOnDelivery": "Cash on Delivery",
+      "couponCode": "Coupon Code",
+      "applyCoupon": "Apply Coupon",
+      "placeOrder": "Place Order",
+      "proceedToPayment": "Proceed to Payment",
+      "validation": {
+        "required": "This field is required.",
+        "invalidEmail": "Enter a valid email address.",
+        "invalidPhone": "Enter a phone number with 7 to 15 digits."
+      }
+    }
   },
   "messages": {
     "cart": {
@@ -172,13 +197,19 @@
         "remove": "Product removed from wishlist.",
         "moveToCart": "Product moved to cart.",
         "moveAllToCart": "All wishlist products moved to cart."
-
       },
       "error": {
         "add": "Failed to add product to wishlist.",
         "remove": "Failed to remove product from wishlist.",
         "moveToCart": "Failed to move product to cart."
-        
+      }
+    },
+    "checkout": {
+      "success": {
+        "placeOrder": "Your order has been placed!"
+      },
+      "error": {
+        "placeOrder": "Failed to place the order"
       }
     }
   }
