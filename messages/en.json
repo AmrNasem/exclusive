@@ -127,7 +127,27 @@
   },
   "contact": {
     "title": "Contact page",
-    "description": "This locale-aware page is ready to hold translated content."
+    "description": "This locale-aware page is ready to hold translated content.",
+    "info": {
+      "callUs": "Call To Us",
+      "available": "We are available 24/7, 7 days a week.",
+      "phone": "Phone",
+      "writeUs": "Write To Us",
+      "emails": "Emails",
+      "fill": "Fill out our form and we will contact you within 24 hours."
+    },
+    "form": {
+      "name": "Your Name",
+      "email": "Your Email",
+      "phone": "Your Phone",
+      "message": "Your Message",
+      "submit": "Send Message",
+      "validation": {
+        "required": "This field is required.",
+        "invalidEmail": "Enter a valid email address.",
+        "invalidPhone": "Enter a phone number with 7 to 15 digits."
+      }
+    }
   },
   "signUp": {
     "title": "Sign up",

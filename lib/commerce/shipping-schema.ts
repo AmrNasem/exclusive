@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-type ShippingValidationMessages = {
+export type ShippingValidationMessages = {
   required: string;
   invalidEmail: string;
   invalidPhone: string;

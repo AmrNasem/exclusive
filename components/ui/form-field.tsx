@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 type FormFieldProps = {
   id: string;
-  label: string;
+  label?: string;
   required?: boolean;
   hint?: string;
   error?: string;
@@ -25,13 +25,15 @@ export function FormField({
 }: FormFieldProps) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label
-        className={cn("text-primary font-medium", labelClassName)}
-        htmlFor={id}
-      >
-        {label}
-        {required ? <span className="text-secondary"> *</span> : null}
-      </label>
+      {label && (
+        <label
+          className={cn("text-primary font-medium", labelClassName)}
+          htmlFor={id}
+        >
+          {label}
+          {required ? <span className="text-secondary"> *</span> : null}
+        </label>
+      )}
       {children}
       {error ? (
         <p id={errorId} className="text-[11px] text-secondary">
