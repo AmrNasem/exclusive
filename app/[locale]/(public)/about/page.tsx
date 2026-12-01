@@ -1,16 +1,17 @@
-import { getTranslations } from "next-intl/server";
+import AboutBreadCrumb from "@/components/about/about-breadcrumb";
+import Achievements from "@/components/about/achievements";
+import Members from "@/components/about/members";
+import OurStory from "@/components/about/our-story";
+import ProsSection from "@/components/home/pros-section";
 
-export default async function LocaleAboutPage() {
-  const t = await getTranslations("about");
-
+export default function LocaleAboutPage() {
   return (
-    <div className="mx-auto w-full max-w-[1170px] px-4 py-12 sm:px-0">
-      <div className="rounded-[12px] border border-[#e5e5e5] bg-[#f5f5f5] p-8 text-center">
-        <h1 className="text-3xl font-bold tracking-[-0.06em] text-[#202c46]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 text-base text-[#202c46]/70">{t("description")}</p>
-      </div>
+    <div className="space-y-12 py-10 md:space-y-16 md:pb-14">
+      <AboutBreadCrumb />
+      <OurStory />
+      <Achievements />
+      <Members />
+      <ProsSection />
     </div>
   );
 }
