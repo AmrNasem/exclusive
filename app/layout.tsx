@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/toast/toast-provider";
+import { AuthProvider } from "@/providers/auth-provider";
+import { getMeAction } from "@/actions/auth";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -28,6 +30,8 @@ export default async function RootLayout({
   const locale = (await cookies()).get("NEXT_LOCALE")?.value ?? "en";
   const isRTL = locale === "ar";
 
+  const user = await getMeAction();
+  console.log("LAYOUT USER: ", user)
   return (
     <html
       lang={locale}
@@ -36,9 +40,11 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full bg-white text-primary">
-        <ToastProvider>
-          <div className="flex min-h-screen flex-col">{children}</div>
-        </ToastProvider>
+        <AuthProvider initialUser={user.success ? user.data : null}>
+          <ToastProvider>
+            <div className="flex min-h-screen flex-col">{children}</div>
+          </ToastProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import SearchBar from "./search-bar";
 import CartNavigator from "./cart-navigator";
 import WishlistNavigator from "./wishlist-navigator";
 import LogoLink from "./logo-link";
+import UserAvatar from "./user-avatar";
 
 export function SiteHeader() {
 
@@ -21,6 +22,7 @@ export function SiteHeader() {
             <WishlistNavigator />
 
             <CartNavigator />
+            <UserAvatar />
           </div>
         </div>
       </div>

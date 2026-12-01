@@ -107,6 +107,38 @@
     "title": "Sign up",
     "description": "This locale-aware page is ready to hold translated content."
   },
+  "Auth": {
+    "login": {
+      "title": "Log in to Exclusive",
+      "username": "Email or Phone Number",
+      "password": "Password",
+      "submit": "Log in",
+      "submitting": "Logging in...",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "signup": {
+      "title": "Sign up for Exclusive",
+      "name": "Name",
+      "username": "Email or Phone Number",
+      "password": "Password",
+      "submit": "Sign up",
+      "submitting": "Signing up...",
+      "haveAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "description": "Enter your details below.",
+    "nameRequired": "Name is required.",
+    "usernameRequired": "Username is required.",
+    "passwordRequired": "Password is required.",
+    "signupSuccess": "Account created successfully. You're now logged in.",
+    "loginSuccess": "You are now logged in.",
+    "invalidCredentials": "The username or password is incorrect.",
+    "networkError": "Unable to connect. Check your internet connection and try again.",
+    "unexpectedError": "We could not log you in. Please try again.",
+    "productImageAlt": "A featured smartphone from the store"
+  },
   "product": {
     "price": "Price",
     "rating": "Rating",

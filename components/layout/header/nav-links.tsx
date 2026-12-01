@@ -5,36 +5,38 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
+
+const navItems = [
+  {
+    title: "home",
+    href: "/",
+  },
+  {
+    title: "contact",
+    href: "/contact",
+  },
+  {
+    title: "about",
+    href: "/about",
+  },
+  {
+    title: "signUp",
+    href: "/sign-up",
+  },
+];
 
 function NavLinks() {
   const pathname = usePathname();
   const t = useTranslations("nav");
-
-  const navItems = [
-    {
-      title: t("home"),
-      href: "/",
-    },
-    {
-      title: t("contact"),
-      href: "/contact",
-    },
-    {
-      title: t("about"),
-      href: "/about",
-    },
-    {
-      title: t("signUp"),
-      href: "/sign-up",
-    },
-  ];
+  const { user } = useAuth();
 
   return (
     <nav
       className="hidden items-center gap-8 lg:flex"
       aria-label="Primary navigation"
     >
-      {navItems.map((item) => (
+      {(user ? navItems.slice(0, -1) : navItems).map((item) => (
         <Link
           key={item.href}
           href={item.href}
@@ -45,7 +47,7 @@ function NavLinks() {
               : "border-b-transparent",
           )}
         >
-          {item.title}
+          {t(item.title)}
         </Link>
       ))}
     </nav>
