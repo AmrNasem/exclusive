@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useRouter } from "@/i18n/navigation";
+// import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -16,6 +16,7 @@ import { AuthServiceError } from "@/services/auth.service";
 import type { LoginCredentials } from "@/types/auth.type";
 import { loginAction } from "@/actions/auth";
 import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
 
 function LoginForm() {
   const router = useRouter();
@@ -51,7 +52,7 @@ function LoginForm() {
 
       setSession(session.data);
       success(t("loginSuccess"));
-      router.push("/");
+      router.replace("/");
     } catch (error) {
       const message =
         error instanceof AuthServiceError

@@ -34,7 +34,8 @@
     "home": "Home",
     "contact": "Contact",
     "about": "About",
-    "signUp": "Sign Up"
+    "signUp": "Sign Up",
+    "login": "Login"
   },
   "home": {
     "phase": "Phase 1",
@@ -134,6 +135,11 @@
     "passwordRequired": "Password is required.",
     "signupSuccess": "Account created successfully. You're now logged in.",
     "loginSuccess": "You are now logged in.",
+    "logoutSuccess": "You have been logged out.",
+    "userMenu": {
+      "open": "Account menu",
+      "logout": "Log out"
+    },
     "invalidCredentials": "The username or password is incorrect.",
     "networkError": "Unable to connect. Check your internet connection and try again.",
     "unexpectedError": "We could not log you in. Please try again.",

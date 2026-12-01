@@ -1,22 +1,33 @@
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import type { Metadata } from "next";
+import { Inter, Poppins } from "next/font/google";
+import "../globals.css";
+import { Locale, routing } from "@/i18n/routing";
+import Providers from "@/providers/providers";
+import { CommerceStoreHydrator } from "@/components/layout/commerce-store-hydrator";
 import { notFound } from "next/navigation";
 
-import { SiteFooter } from "@/components/layout/footer";
-import { SiteHeader } from "@/components/layout/header/header";
-import { CommerceStoreHydrator } from "@/components/layout/commerce-store-hydrator";
-import { routing } from "@/i18n/routing";
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
-export default async function LocaleLayout({
-  children,
+export const metadata: Metadata = {
+  title: "Exclusive",
+  description: "Multi-language e-commerce storefront shell",
+};
+
+export default async function RootLayout({
   params,
+  children,
 }: {
+  params: Promise<{ locale: Locale }>;
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
 
@@ -24,19 +35,21 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const isRTL = locale === "ar";
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <div
-        dir={locale === "ar" ? "rtl" : "ltr"}
-        className="flex min-h-screen flex-col"
-      >
-        <CommerceStoreHydrator />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </div>
-    </NextIntlClientProvider>
+    <html
+      lang={locale}
+      dir={isRTL ? "rtl" : "ltr"}
+      className={`${inter.variable} ${poppins.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-full bg-white text-primary">
+        <Providers locale={locale}>
+          <CommerceStoreHydrator />
+          <div className="flex min-h-screen flex-col">{children}</div>
+        </Providers>
+      </body>
+    </html>
   );
 }

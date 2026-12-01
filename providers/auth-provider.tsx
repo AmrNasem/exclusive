@@ -6,6 +6,7 @@ import { createContext, useState, type ReactNode } from "react";
 type AuthContextType = {
   user: AuthUser | null;
   setSession: (session: AuthResponse) => void;
+  clearSession: () => void;
 };
 
 export const AuthContext = createContext<AuthContextType | null>(null);
@@ -34,8 +35,19 @@ export function AuthProvider({
     setUser({ data, accessToken, refreshToken, isAuthenticated: true });
   }
 
+  function clearSession() {
+    setUser({
+      data: null,
+      accessToken: null,
+      refreshToken: null,
+      isAuthenticated: false,
+    });
+  }
+
   return (
-    <AuthContext.Provider value={{ setSession, user: user.data }}>
+    <AuthContext.Provider
+      value={{ setSession, clearSession, user: user.data }}
+    >
       {children}
     </AuthContext.Provider>
   );

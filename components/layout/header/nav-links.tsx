@@ -21,8 +21,8 @@ const navItems = [
     href: "/about",
   },
   {
-    title: "signUp",
-    href: "/sign-up",
+    title: "login",
+    href: "/login",
   },
 ];
 

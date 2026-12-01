@@ -36,7 +36,11 @@ export function getImageSource(image: string): string | null {
 
   try {
     const url = new URL(image);
-    const allowedHosts = ["cdn.dummyjson.com", "fakestoreapi.com"];
+    const allowedHosts = [
+      "cdn.dummyjson.com",
+      "dummyjson.com",
+      "fakestoreapi.com",
+    ];
 
     return url.protocol === "https:" && allowedHosts.includes(url.hostname)
       ? image

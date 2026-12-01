@@ -66,6 +66,13 @@ export async function signupAction(credentials?: SignupCredentials) {
   return loginAction({ username: "emilys", password: "emilyspass" });
 }
 
+export async function logoutAction(): Promise<{ success: true }> {
+  const cookieStore = await cookies();
+  cookieStore.delete({ name: "accessToken", path: "/" });
+  cookieStore.delete({ name: "refreshToken", path: "/" });
+  return { success: true };
+}
+
 export async function getMeAction(): Promise<AuthActionResponse<AuthUser>> {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("accessToken")?.value;

@@ -47,7 +47,7 @@ function SignupForm() {
         throw new AuthServiceError(session.error || "unexpectedError");
       setSession(session.data);
       success(t("signupSuccess"));
-      router.push("/");
+      router.replace("/");
     } catch (error) {
       const message =
         error instanceof AuthServiceError

@@ -1,4 +1,6 @@
 import { getMeAction } from "@/actions/auth";
+import { SiteFooter } from "@/components/layout/footer";
+import { SiteHeader } from "@/components/layout/header/header";
 import { redirect } from "next/navigation";
 
 export default async function AuthLayout({
@@ -8,5 +10,12 @@ export default async function AuthLayout({
 }) {
   const user = await getMeAction();
   if (user.success) redirect("/"); // Redirect to home page if user is already logged in
-  return children;
+
+  return (
+    <>
+      <SiteHeader />
+      {children}
+      <SiteFooter />
+    </>
+  );
 }
