@@ -16,7 +16,7 @@ export default async function AuthWrapper({
           src="/images/auth.png"
           alt={t("productImageAlt")}
           fill
-          sizes=""
+          sizes="(max-width: 1024px) 100vw, 50vw"
           priority
           className="block h-full w-full inset-s-0 object-contain"
         />
