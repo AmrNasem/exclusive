@@ -94,6 +94,10 @@
         "title": "MONEY BACK GUARANTEE",
         "description": "We reurn money within 30 days"
       }
+    },
+    "errorFallback": {
+      "title": "Something went wrong",
+      "description": "We couldn't load the content. Please try again later."
     }
   },
   "about": {
@@ -128,6 +132,7 @@
   "contact": {
     "title": "Contact page",
     "description": "This locale-aware page is ready to hold translated content.",
+    "contact": "Contact",
     "info": {
       "callUs": "Call To Us",
       "available": "We are available 24/7, 7 days a week.",
