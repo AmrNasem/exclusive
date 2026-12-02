@@ -22,7 +22,6 @@ export async function fetchProducts(): Promise<
     const res = await fetch(`${API_URL}/products?limit=100`);
     if (!res.ok) throw new Error("Failed to fetch product");
     const data: { products: DummyProduct[] } = await res.json();
-    console.log("PRODUCT SERVICE: ", data);
     const mappedProducts = await Promise.all(data.products.map(toProductCard));
 
     return { error: false, data: mappedProducts };

@@ -1,11 +1,8 @@
 import ContactBreadCrumb from "@/components/contact/contact-breadcrumb";
 import ContactForm from "@/components/contact/contact-form";
 import ContactInfo from "@/components/contact/contact-info";
-import { getTranslations } from "next-intl/server";
 
-export default async function LocaleContactPage() {
-  const t = await getTranslations("contact");
-
+export default function LocaleContactPage() {
   return (
     <div className="container my-10">
         <ContactBreadCrumb />

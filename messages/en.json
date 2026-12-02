@@ -267,6 +267,12 @@
       }
     }
   },
+  "notFound": {
+    "notFound": "404 Error",
+    "title": "404 Not Found",
+    "description": "You visited page not found. You may go to home page.",
+    "goBack": "Go back to homepage"
+  },
   "messages": {
     "cart": {
       "success": {

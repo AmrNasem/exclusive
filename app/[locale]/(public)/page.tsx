@@ -14,7 +14,7 @@ export default async function LocaleHomePage() {
   const [products, categories] = await Promise.all([
     fetchProducts(), fetchCategories()
   ]);
-  console.log("HOMEPAGE: ", products, categories)
+  
   if (products.error) return <HomeErrorFallback />;
 
   const first4Products = products.data.slice(0, 4);

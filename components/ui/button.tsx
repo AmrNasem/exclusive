@@ -4,9 +4,8 @@ import type {
   ReactNode,
 } from "react";
 
-import { Link } from "@/i18n/navigation";
-
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 type ButtonVariant = "primary" | "secondary" | "green" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
