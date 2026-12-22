@@ -48,13 +48,17 @@ export function createPageMetadata({
       locale: openGraphLocale,
       alternateLocale,
       type: "website",
-      ...(image ? { images: [{ url: image, alt: title }] } : {}),
+      ...(image
+        ? { images: [{ url: image, alt: title }] }
+        : { images: [{ url: "/images/logo.png", alt: title }] }),
     },
     twitter: {
       card: "summary",
       title: metadataTitle,
       description,
-      ...(image ? { images: [image] } : {}),
+      ...(image
+        ? { images: [image] }
+        : { images: [{ url: "/images/logo.png" }] }),
     },
   };
 }

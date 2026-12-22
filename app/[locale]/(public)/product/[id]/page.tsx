@@ -12,7 +12,8 @@ import AddToCart from "@/components/product/add-to-cart";
 import ToggleWishlist from "@/components/product/toggle-wishlist";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { jsonLdScript } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -74,6 +75,59 @@ export default async function ProductDetailPage({
 
   return (
     <div className="container py-8 md:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript([
+            {
+              "@context": "https://schema.org",
+              "@type": "Product",
+              name: productTitle,
+              image: [product.image],
+              description,
+              sku: product.id,
+              offers: {
+                "@type": "Offer",
+                url: `${SITE_URL}/${locale}/product/${id}`,
+                priceCurrency: "USD",
+                price: product.price,
+                ...(product.stock !== undefined
+                  ? {
+                      availability:
+                        product.stock > 0
+                          ? "https://schema.org/InStock"
+                          : "https://schema.org/OutOfStock",
+                    }
+                  : {}),
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: locale === "ar" ? "الرئيسية" : "Home",
+                  item: `${SITE_URL}/${locale}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: product[`category_${locale}`],
+                  item: `${SITE_URL}/${locale}/category/${product.category_en}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: productTitle,
+                  item: `${SITE_URL}/${locale}/product/${id}`,
+                },
+              ],
+            },
+          ]),
+        }}
+      />
 
       <div className="mb-6 flex items-center gap-2 text-sm text-primary/70">
         <Link href="/" className="hover:text-secondary">

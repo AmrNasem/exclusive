@@ -6,7 +6,8 @@ import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { jsonLdScript } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -84,6 +85,35 @@ export default async function CategoryPage({
 
   return (
     <div className="container py-8 md:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: locale === "ar" ? "الرئيسية" : "Home",
+                item: `${SITE_URL}/${locale}`,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: locale === "ar" ? "الفئات" : "Categories",
+                item: `${SITE_URL}/${locale}/category`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: pageTitle,
+                item: `${SITE_URL}/${locale}/category/${slug}`,
+              },
+            ],
+          }),
+        }}
+      />
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-secondary">
