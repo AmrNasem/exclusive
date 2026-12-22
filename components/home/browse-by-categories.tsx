@@ -34,6 +34,7 @@ export default function BrowseCategoriesSection({
             onClick={onDecrement}
             disabled={decrementDisabled}
             className="disabled:opacity-40 enabled:cursor-pointer hover:bg-product-card-bg rounded-full size-11.5 duration-150 bg-product-card-bg/70 flex justify-center items-center"
+            aria-label="More Categories"
           >
             {locale === "ar" ? <ArrowRight /> : <ArrowLeft />}
           </button>
@@ -41,6 +42,7 @@ export default function BrowseCategoriesSection({
             onClick={onIncrement}
             disabled={incrementDisabled}
             className="disabled:opacity-40 enabled:cursor-pointer hover:bg-product-card-bg rounded-full size-11.5 duration-150 bg-product-card-bg/70 flex justify-center items-center"
+            aria-label="Previous Categories"
           >
             {locale === "ar" ? <ArrowLeft /> : <ArrowRight />}
           </button>

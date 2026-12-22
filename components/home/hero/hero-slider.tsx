@@ -89,7 +89,7 @@ function HeroSlider({
               aria-label={`Show slide ${index + 1}`}
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "h-2.5 w-2.5 rounded-full border border-white/70 transition-all",
+                "cursor-pointer h-3 w-3 rounded-full border border-white/70 transition-all",
                 index === activeIndex ? "bg-white" : "bg-white/40",
               )}
             />

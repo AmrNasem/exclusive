@@ -38,7 +38,9 @@ function ProductCard({
   const t = useTranslations("product");
   const locale = useLocale() as Locale;
   const { handleAddToCart } = useCart(product.id);
-  const { handleToggleProduct, isWishlisted, isPending } = useWishlist(product.id);
+  const { handleToggleProduct, isWishlisted, isPending } = useWishlist(
+    product.id,
+  );
 
   return (
     <article
@@ -50,6 +52,7 @@ function ProductCard({
       <Link
         href={`/product/${product.id}`}
         className="absolute inset-0 z-10 w-full h-full"
+        aria-label={`Visit product ${product.title_en}`}
       />
 
       <figure className="bg-product-card-bg relative h-62.5 overflow-hidden rounded-t-lg">
@@ -57,6 +60,7 @@ function ProductCard({
           onClick={handleToggleProduct}
           disabled={isPending}
           className="disabled:opacity-50 z-20 group-hover:opacity-100 absolute inset-e-2 top-2 w-7 h-7 flex items-center justify-center rounded-full bg-white duration-150 enabled:cursor-pointer"
+          aria-label="Add to wishlist"
         >
           <Heart
             className={cn(
@@ -86,6 +90,7 @@ function ProductCard({
             variant="primary"
             onClick={() => handleAddToCart()}
             className="rounded-t-none duration-200 flex gap-2 items-center justify-center w-full text-sm px-1 py-2 cursor-pointer"
+            aria-label="Add to cart"
           >
             <ShoppingCart className="size-4" />
             <span>{t("addToCart")}</span>

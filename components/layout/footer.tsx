@@ -80,6 +80,7 @@ export async function SiteFooter() {
               <button
                 type="button"
                 className="pe-2 duration-200 bg-primary font-medium text-footer-text cursor-pointer"
+                aria-label="Send Email"
               >
                 <Send
                   className={cn(

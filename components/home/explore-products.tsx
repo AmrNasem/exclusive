@@ -33,6 +33,7 @@ export default function ExploreProductsSection({
             onClick={onDecrement}
             disabled={decrementDisabled}
             className="disabled:opacity-40 enabled:cursor-pointer hover:bg-product-card-bg rounded-full size-11.5 duration-150 bg-product-card-bg/70 flex justify-center items-center"
+            aria-label="More Products"
           >
             {locale === "ar" ? <ArrowRight /> : <ArrowLeft />}
           </button>
@@ -40,6 +41,7 @@ export default function ExploreProductsSection({
             onClick={onIncrement}
             disabled={incrementDisabled}
             className="disabled:opacity-40 enabled:cursor-pointer hover:bg-product-card-bg rounded-full size-11.5 duration-150 bg-product-card-bg/70 flex justify-center items-center"
+            aria-label="Previous Products"
           >
             {locale === "ar" ? <ArrowLeft /> : <ArrowRight />}
           </button>
