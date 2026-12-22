@@ -4,6 +4,42 @@ import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import { ArrowLeft, ArrowRight, SlidersHorizontal } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { createPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const data = await fetchHomePageData().catch(() => getFallbackHomePageData());
+  const category = data.categories.find((item) => item.slug === slug);
+
+  if (!category) {
+    return createPageMetadata({
+      locale,
+      path: `/category/${slug}`,
+      title: locale === "ar" ? "الفئة غير موجودة" : "Category Not Found",
+      description:
+        locale === "ar"
+          ? "الفئة المطلوبة غير متاحة."
+          : "The requested category is not available.",
+    });
+  }
+
+  const title = locale === "ar" ? category.name_ar : category.name_en;
+  return createPageMetadata({
+    locale,
+    path: `/category/${slug}`,
+    title,
+    description:
+      locale === "ar"
+        ? `تسوق منتجات ${title} المختارة على Exclusive.`
+        : `Shop curated ${title} products at Exclusive.`,
+  });
+}
 
 function getCategoryName(
   category: { name_en: string; name_ar: string },
@@ -64,7 +100,11 @@ export default async function CategoryPage({
             href="/category"
             className="inline-flex items-center gap-2 rounded-sm border border-[#E5E5E5] px-4 py-2 text-sm font-medium text-primary transition-colors hover:border-secondary hover:text-secondary"
           >
-            {locale === "ar" ? <ArrowRight className="rotate-180" /> : <ArrowLeft />}
+            {locale === "ar" ? (
+              <ArrowRight className="rotate-180" />
+            ) : (
+              <ArrowLeft />
+            )}
             {locale === "ar" ? "كل الفئات" : "All categories"}
           </Link>
           <Link
@@ -97,7 +137,9 @@ export default async function CategoryPage({
       ) : (
         <div className="rounded-md border border-dashed border-[#E5E5E5] bg-[#F5F5F5] p-10 text-center">
           <h2 className="text-xl font-semibold text-primary">
-            {locale === "ar" ? "لا توجد منتجات في هذه الفئة" : "No products in this category yet"}
+            {locale === "ar"
+              ? "لا توجد منتجات في هذه الفئة"
+              : "No products in this category yet"}
           </h2>
           <p className="mt-2 text-sm text-primary/70">
             {locale === "ar"

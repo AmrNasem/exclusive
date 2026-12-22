@@ -2,6 +2,26 @@ import { Link } from "@/i18n/navigation";
 import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import { ArrowRight } from "lucide-react";
 import { getLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { createPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return createPageMetadata({
+    locale,
+    path: "/category",
+    title: locale === "ar" ? "الفئات" : "Categories",
+    description:
+      locale === "ar"
+        ? "تصفح جميع فئات المنتجات المتاحة على Exclusive."
+        : "Browse every product category available at Exclusive.",
+  });
+}
 
 function getCategoryName(
   category: { name_en: string; name_ar: string },

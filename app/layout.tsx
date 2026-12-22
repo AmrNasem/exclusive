@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { Inter, Poppins } from "next/font/google";
 import { Locale } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,8 +18,19 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Exclusive",
-  description: "Multi-language e-commerce storefront shell",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Exclusive",
+    template: "%s",
+  },
+  description: "Shop premium products, everyday essentials, and the latest arrivals at Exclusive.",
+  openGraph: {
+    siteName: "Exclusive",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+  },
 };
 
 async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -10,6 +10,39 @@ import Delivery from "@/components/icons/pros/delivery";
 import ReturnDelivery from "@/components/icons/product-page/return";
 import AddToCart from "@/components/product/add-to-cart";
 import ToggleWishlist from "@/components/product/toggle-wishlist";
+import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { createPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale; id: string }>;
+}): Promise<Metadata> {
+  const { locale, id } = await params;
+  const data = await fetchHomePageData().catch(() => getFallbackHomePageData());
+  const product = data.products.find((item) => item.id === id);
+
+  if (!product) {
+    return createPageMetadata({
+      locale,
+      path: `/product/${id}`,
+      title: locale === "ar" ? "المنتج غير موجود" : "Product Not Found",
+      description:
+        locale === "ar"
+          ? "المنتج المطلوب غير متاح."
+          : "The requested product is not available.",
+    });
+  }
+
+  return createPageMetadata({
+    locale,
+    path: `/product/${id}`,
+    title: product[`title_${locale}`],
+    description: product[`description_${locale}`],
+    image: product.image,
+  });
+}
 
 export default async function ProductDetailPage({
   params,
