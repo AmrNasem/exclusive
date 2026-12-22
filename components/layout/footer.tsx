@@ -1,6 +1,6 @@
 import { Send } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import dynamic from "next/dynamic";
 import { getLocale, getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";

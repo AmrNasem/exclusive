@@ -5,7 +5,7 @@ import type {
 } from "react";
 
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 type ButtonVariant = "primary" | "secondary" | "green" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -60,10 +60,17 @@ function getButtonClasses(
 }
 
 export function Button(props: ButtonProps | LinkButtonProps) {
-  const { children, className, variant = "primary", size = "md", ...remainingProps } = props;
+  const {
+    children,
+    className,
+    variant = "primary",
+    size = "md",
+    ...remainingProps
+  } = props;
 
   if ("href" in props && props.href) {
-    const { href, target, rel, ...anchorProps } = remainingProps as LinkButtonProps;
+    const { href, target, rel, ...anchorProps } =
+      remainingProps as LinkButtonProps;
 
     return (
       <Link

@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 async function NotFoundBreadCrumb() {
   const t = await getTranslations("notFound");

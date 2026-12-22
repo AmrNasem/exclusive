@@ -1,9 +1,9 @@
 "use client";
 
+import { Link } from "@/i18n/navigation";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 
 export default function WishlistNavigator() {
   const t = useTranslations("common");

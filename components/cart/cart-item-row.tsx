@@ -2,7 +2,7 @@ import useCart from "@/hooks/use-cart";
 import { Locale } from "@/i18n/routing";
 import { CartItem } from "@/types/cart.type";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import CartProductImage from "./cart-item-image";
 import { formatPrice } from "@/lib/utils";
 import CartQuantityControl from "./cart-quantity-control";
