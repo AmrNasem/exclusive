@@ -1,4 +1,4 @@
-import { Locale, routing } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { CommerceStoreHydrator } from "@/components/layout/commerce-store-hydrator";
 import { notFound } from "next/navigation";
 
@@ -6,7 +6,7 @@ export default async function LocaleLayout({
   params,
   children,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
   children: React.ReactNode;
 }) {
   const { locale } = await params;
