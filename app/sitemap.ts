@@ -3,7 +3,7 @@ import { fetchHomePageData, getFallbackHomePageData } from "@/lib/data/home";
 import { SITE_URL } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const data = await fetchHomePageData().catch(() =>
+  const data = await fetchHomePageData(false).catch(() =>
     getFallbackHomePageData(),
   );
   const locales = ["en", "ar"] as const;

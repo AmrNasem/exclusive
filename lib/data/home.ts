@@ -66,17 +66,21 @@ const CATEGORY_API_URL = `${API_URL}/products/categories`;
 //   return categoryLabels[category.toLowerCase()] ?? category;
 // }
 
-async function toNormalizedCategory({
-  name,
-  ...category
-}: { name: string } & Omit<DummyCategory, "name">): Promise<CategorySummary> {
-  let name_ar;
-  try {
-    name_ar = await englishToArabic(name);
-  } catch {
-    console.log("Failed to translate category!");
-    name_ar = name;
+async function toNormalizedCategory(
+  { name, ...category }: { name: string } & Omit<DummyCategory, "name">,
+  autoTranslate = true,
+): Promise<CategorySummary> {
+  let name_ar = name;
+
+  if (autoTranslate) {
+    try {
+      name_ar = await englishToArabic(name);
+    } catch (err) {
+      console.log("Failed to translate category! ", err);
+      name_ar = name;
+    }
   }
+  
   return {
     ...category,
     name_en: name,
@@ -95,17 +99,19 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-export async function fetchHomePageData(): Promise<HomePageData> {
+export async function fetchHomePageData(
+  autoTranslate = true,
+): Promise<HomePageData> {
   const [products, categories] = await Promise.all([
     fetchJson<{ products: DummyProduct[] }>(PRODUCT_API_URL),
     fetchJson<DummyCategory[]>(CATEGORY_API_URL),
   ]);
 
   const mappedProducts = await Promise.all(
-    products.products.map(toProductCard),
+    products.products.map((p) => toProductCard(p, autoTranslate)),
   );
   const normalizedCategories = await Promise.all(
-    categories.map(toNormalizedCategory),
+    categories.map((c) => toNormalizedCategory(c, autoTranslate)),
   );
 
   return {

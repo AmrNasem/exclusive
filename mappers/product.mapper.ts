@@ -4,21 +4,27 @@ import { DummyProduct } from "@/types/data.type";
 
 export async function toProductCard(
   product: DummyProduct,
+  autoTranslate = true,
 ): Promise<ProductCardSummary> {
-  let title_ar, description_ar, category_ar;
-  try {
-    [title_ar, description_ar, category_ar] = await Promise.all([
-      englishToArabic(product.title),
-      englishToArabic(product.description),
-      englishToArabic(product.category),
-    ]);
-  } catch {
-    console.log("Failed to translate product!");
-    [title_ar, description_ar, category_ar] = [
-      product.title,
-      product.description,
-      product.category,
-    ];
+  let title_ar = product.title,
+    description_ar = product.description,
+    category_ar = product.category;
+    
+  if (autoTranslate) {
+    try {
+      [title_ar, description_ar, category_ar] = await Promise.all([
+        englishToArabic(product.title),
+        englishToArabic(product.description),
+        englishToArabic(product.category),
+      ]);
+    } catch (err) {
+      console.log("Failed to translate product! ", err);
+      [title_ar, description_ar, category_ar] = [
+        product.title,
+        product.description,
+        product.category,
+      ];
+    }
   }
 
   return {
