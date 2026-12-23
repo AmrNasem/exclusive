@@ -1,47 +1,22 @@
-"use client";
-
-import { Heart, ShoppingCart, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { Button } from "./button";
 import { cn } from "@/lib/utils";
-import { Locale } from "@/i18n/routing";
-import useCart from "@/hooks/use-cart";
 import { ProductCardSummary } from "@/lib/data/home";
-import useWishlist from "@/hooks/use-wishlist";
-
-// type ProductCardDTO = {
-//   id: string;
-//   title_en: string;
-//   title_ar: string;
-//   price: number;
-//   oldPrice?: number;
-//   discountPercentage?: number;
-//   description_en: string;
-//   description_ar: string;
-//   category: string;
-//   image: string;
-//   rating: {
-//     rate: number;
-//     count: number;
-//   };
-// };
+import AddToCart from "./add-to-cart";
+import ToggleProductToWishlist from "./toggle-product-to-wishlist";
+import { Locale } from "@/i18n/routing";
 
 function ProductCard({
   product,
   className,
+  locale = "en"
 }: {
   product: ProductCardSummary;
-  className?: string;
-}) {
-  const t = useTranslations("product");
-  const locale = useLocale() as Locale;
-  const { handleAddToCart } = useCart(product.id);
-  const { handleToggleProduct, isWishlisted, isPending } = useWishlist(
-    product.id,
-  );
-
+    className?: string;
+  locale?: string
+  }) {
+  
   return (
     <article
       className={cn(
@@ -56,19 +31,7 @@ function ProductCard({
       />
 
       <figure className="bg-product-card-bg relative h-62.5 overflow-hidden rounded-t-lg">
-        <button
-          onClick={handleToggleProduct}
-          disabled={isPending}
-          className="disabled:opacity-50 z-20 group-hover:opacity-100 absolute inset-e-2 top-2 w-7 h-7 flex items-center justify-center rounded-full bg-white duration-150 enabled:cursor-pointer"
-          aria-label="Add to wishlist"
-        >
-          <Heart
-            className={cn(
-              "size-4",
-              isWishlisted ? "fill-current text-red-500" : "text-primary",
-            )}
-          />
-        </button>
+        <ToggleProductToWishlist productId={product.id} />
         {product.discountPercentage && (
           <span className="text-product-card-bg text-xs bg-secondary py-1 px-3 rounded-sm absolute top-3 inset-s-3">
             -{Math.round(product.discountPercentage)}%
@@ -78,29 +41,17 @@ function ProductCard({
           src={product.image}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          alt={product[`title_${locale}`]}
+          alt={product[`title_${locale as Locale}`]}
           className="object-contain block group-hover:scale-[1.03] duration-150"
         />
         <div className="md:opacity-0 z-20 group-hover:opacity-100 md:translate-y-1 group-hover:translate-y-0 absolute bottom-0 inset-s-0 w-full duration-150">
-          {/* <AddToCart product={product} className="bg-primary hover:bg-primary/80 duration-200 text-white flex gap-2 items-center justify-center w-full text-sm p-1 rounded-md cursor-pointer">
-            <ShoppingCart className="size-4" />
-            <span>{t("add-to-cart")}</span>
-          </AddToCart> */}
-          <Button
-            variant="primary"
-            onClick={() => handleAddToCart()}
-            className="rounded-t-none duration-200 flex gap-2 items-center justify-center w-full text-sm px-1 py-2 cursor-pointer"
-            aria-label="Add to cart"
-          >
-            <ShoppingCart className="size-4" />
-            <span>{t("addToCart")}</span>
-          </Button>
+          <AddToCart productId={product.id} />
         </div>
       </figure>
       <div className="p-4 space-y-2">
         <h3 className="text-primary font-semibold line-clamp-2">
           <Link href={`/product/${product.id}`}>
-            {product[`title_${locale}`]}
+            {product[`title_${locale as Locale}`]}
           </Link>
         </h3>
 

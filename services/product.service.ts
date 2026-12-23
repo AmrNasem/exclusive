@@ -15,14 +15,16 @@ export async function fetchProductById(
   }
 }
 
-export async function fetchProducts(): Promise<
-  FetchResponse<ProductCardSummary[]>
-> {
+export async function fetchProducts(
+  autoTranslate = true,
+): Promise<FetchResponse<ProductCardSummary[]>> {
   try {
     const res = await fetch(`${API_URL}/products?limit=100`);
     if (!res.ok) throw new Error("Failed to fetch product");
     const data: { products: DummyProduct[] } = await res.json();
-    const mappedProducts = await Promise.all(data.products.map(p => toProductCard(p)));
+    const mappedProducts = await Promise.all(
+      data.products.map((p) => toProductCard(p, autoTranslate)),
+    );
 
     return { error: false, data: mappedProducts };
   } catch (err) {

@@ -32,9 +32,10 @@ export async function generateMetadata({
 
 export default async function LocaleHomePage() {
   const [products, categories] = await Promise.all([
-    fetchProducts(), fetchCategories()
+    fetchProducts(false),
+    fetchCategories(false),
   ]);
-  
+
   if (products.error) return <HomeErrorFallback />;
 
   const first4Products = products.data.slice(0, 4);
@@ -42,12 +43,14 @@ export default async function LocaleHomePage() {
 
   return (
     <div className="container space-y-12 pb-10 md:space-y-16 md:pb-14">
-      <HeroSection heroProducts={heroProducts} categories={!categories.error ?categories.data : null} />
+      <HeroSection
+        heroProducts={heroProducts}
+        categories={!categories.error ? categories.data : null}
+      />
       <FlashSalesSection products={products.data} />
-      {
-        !categories.error &&
-      <BrowseCategoriesSection categories={categories.data} />
-      }
+      {!categories.error && (
+        <BrowseCategoriesSection categories={categories.data} />
+      )}
       <BestSellingSection products={first4Products} />
       <Banner />
       <ExploreProductsSection products={products.data} />

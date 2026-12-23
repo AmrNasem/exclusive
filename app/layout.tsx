@@ -15,6 +15,8 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+  preload: true
 });
 
 export const metadata: Metadata = {
@@ -23,7 +25,8 @@ export const metadata: Metadata = {
     default: "Exclusive",
     template: "%s",
   },
-  description: "Shop premium products, everyday essentials, and the latest arrivals at Exclusive.",
+  description:
+    "Shop premium products, everyday essentials, and the latest arrivals at Exclusive.",
   openGraph: {
     siteName: "Exclusive",
     type: "website",

@@ -1,6 +1,6 @@
 import { HomePageData } from "@/lib/data/home";
 import { Section } from "../ui/section";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "../ui/button";
 import ProductCard from "../ui/product-card";
 
@@ -9,7 +9,7 @@ export default async function BestSellingSection({
 }: {
   products: HomePageData["products"];
 }) {
-  const t = await getTranslations("home");
+  const [t, locale] = await Promise.all([getTranslations("home"), getLocale()]);
   return (
     <Section>
       <Section.Eyebrow eyebrow={t("bestSelling.eyebrow")} />
@@ -21,7 +21,7 @@ export default async function BestSellingSection({
       </Section.Header>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} locale={locale} />
         ))}
       </div>
     </Section>

@@ -262,7 +262,7 @@ export default async function ProductDetailPage({
           </div>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {relatedProducts.map((relatedProduct) => (
-              <ProductCard key={relatedProduct.id} product={relatedProduct} />
+              <ProductCard key={relatedProduct.id} product={relatedProduct} locale={locale} />
             ))}
           </div>
         </section>
