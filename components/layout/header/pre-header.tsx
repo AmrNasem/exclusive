@@ -30,7 +30,7 @@ function PreHeader() {
           <p className="text-[12px] font-normal leading-5 text-white sm:text-[14px]">
             {t("promo")}
           </p>
-          <button className="text-[12px] font-semibold underline underline-offset-2 sm:text-[14px]">
+          <button className="text-nowrap text-[12px] font-semibold underline underline-offset-2 sm:text-[14px]">
             {t("shopNow")}
           </button>
         </div>
